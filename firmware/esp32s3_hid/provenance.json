@@ -1,0 +1,57 @@
+{
+  "source": "Operator-provided esp32s3_hid firmware baseline",
+  "copied_on": "2026-11-03",
+  "excluded": [
+    "wifi_config.h",
+    "platformio_override.ini*",
+    ".pio/",
+    "binaries",
+    "credentials"
+  ],
+  "files": [
+    {
+      "path": "src/main.cpp",
+      "sha256": "572342813cff8effef917bc4c1cc0ac4be4828583dc751a7ae21b59f42dd2832"
+    },
+    {
+      "path": "src/config_guard.cpp",
+      "sha256": "d8de3a910d2e9bbe1d404758417907e45469dffb948a01d1493d300c96d05f36"
+    },
+    {
+      "path": "include/USBHIDAbsoluteMouse.h",
+      "sha256": "fb55355e6b883d3cacb8896f1209a28ed4c4aaa963f5ef7e23aaf0885438fc98"
+    },
+    {
+      "path": "include/keyboard_contract.h",
+      "sha256": "ae64120a9ab15c1db78a2204f527b718eeae2a866ad602e3a6604c37774a0e6a"
+    },
+    {
+      "path": "include/watchdog.h",
+      "sha256": "34fba74977824693cc9df777cfb5e26c5f22853e0db804176211a496c17484f1"
+    },
+    {
+      "path": "include/dedup_buffer.h",
+      "sha256": "00468f01f4fcb14177547ceb1ba091bdd931598f35feb09a2bf4684db187860a"
+    },
+    {
+      "path": "include/stop_preemption.h",
+      "sha256": "26843676bac0c3aa6f2c3c4596ed750beb8719ce65f0e07bfb0d3e45da27cdf6"
+    },
+    {
+      "path": "include/protocol_defs.h",
+      "sha256": "412f50bbc0b0ecdb3ed746b779582452ac08c34bf2bbc14abb4690cd3e311bcc"
+    },
+    {
+      "path": "include/wifi_retry.h",
+      "sha256": "0fe1cb3e9325440b82a67523306eeae7c1c02a2cae70f440e7c8c7ac2fbd0393"
+    },
+    {
+      "path": "include/net_config.h",
+      "sha256": "fb27b3d191164c1007e0f929aa51aa950c6ee0e43b6ca2454c2ef7d30960d840"
+    },
+    {
+      "path": "platformio.ini",
+      "sha256": "e5d1d51abc268251b89cdd626bb98d820aa8e2f8d0a672186d88773c7c96d36a"
+    }
+  ]
+}

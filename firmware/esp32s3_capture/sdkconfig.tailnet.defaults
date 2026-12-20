@@ -1,0 +1,25 @@
+# Applied after sdkconfig.defaults only for the optional tailnet profile
+# (CMake -DWK_TAILNET=1). The LAN/default images never read this file.
+
+# MicroLink optional stacks stay compiled out (tailnet.cpp refuses them).
+# CONFIG_ML_ENABLE_CONFIG_HTTPD is not set
+# CONFIG_ML_ENABLE_CELLULAR is not set
+# CONFIG_ML_ZERO_COPY_WG is not set
+CONFIG_ML_MAX_PEERS=4
+CONFIG_ML_NVS_MAX_PEERS=16
+CONFIG_ML_H2_BUFFER_SIZE_KB=128
+CONFIG_ML_JSON_BUFFER_SIZE_KB=128
+
+# Coordinator, DERP and STUN/DISCO sockets beside the HTTPS server's (default 10).
+CONFIG_LWIP_MAX_SOCKETS=16
+# tailnet.cpp provides the IPv6 input filter (no weak default).
+CONFIG_LWIP_HOOK_IP6_INPUT_CUSTOM=y
+
+# Internet TLS (DERP) rejects expired or not-yet-valid certificates. The clock
+# comes only from the Noise-authenticated MapResponse.ControlTime; until then
+# DERP fails and retries (fail closed).
+CONFIG_MBEDTLS_HAVE_TIME_DATE=y
+# MicroLink's Noise control channel (ml_noise.c) uses mbedTLS ChaCha20-Poly1305.
+CONFIG_MBEDTLS_POLY1305_C=y
+CONFIG_MBEDTLS_CHACHA20_C=y
+CONFIG_MBEDTLS_CHACHAPOLY_C=y

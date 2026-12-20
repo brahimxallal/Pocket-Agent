@@ -1,0 +1,175 @@
+{
+  "timestamp_utc": "2026-11-11T17:57:20.679446+00:00",
+  "python": "3.12.10",
+  "pillow": "13.0.0",
+  "seed": 20261111,
+  "iterations": 30,
+  "warmup": 5,
+  "baseline_root": ".tmp\\performance-20261111\\before",
+  "method": "alternating paired fake-transport captures",
+  "limits": "No network, hardware, OCR, grounding or Codex time; CPU wall-clock microbenchmark.",
+  "source_sha256": {
+    "before": {
+      "wireless_kvm/bridge.py": "b2ec9b326b5847cf48c05445d4dac3b3aada06c095b9d0b5689efdfeaafd656f",
+      "agent_kit/wireless_client.py": "f4fee8fda08297839f7389c8c4ea92ca4ff6f590a06c5cee38465ed8687c260c"
+    },
+    "after": {
+      "wireless_kvm/bridge.py": "45cc28b6e7050ffb746d281f634c59f22077f02977398425bb77c18c2b75c7ed",
+      "agent_kit/wireless_client.py": "39ea079069ff0ba53088f5fc5f1035d4b683a9312a65e2ae7d270276d6877d77"
+    }
+  },
+  "cases": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "ui",
+      "jpeg_bytes": 71872,
+      "jpeg_sha256": "bb2852af4c2d16c81aaae6e083469ce69bfeef7fb744641d1ecab4fac391b6d1",
+      "output_equivalent": true,
+      "frame_conversion": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 0.771396,
+          "p95_ms": 0.800833
+        },
+        "after": {
+          "median_ms": 0.0173335,
+          "p95_ms": 0.026
+        },
+        "median_reduction_ms": 0.7540625
+      },
+      "adapter_screenshot": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 24.965417000000002,
+          "p95_ms": 25.79725
+        },
+        "after": {
+          "median_ms": 24.3285625,
+          "p95_ms": 25.221167
+        },
+        "median_reduction_ms": 0.6368545000000019
+      },
+      "requests_per_adapter_capture": {
+        "status": 1,
+        "frame": 2
+      }
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "kind": "detail",
+      "jpeg_bytes": 146144,
+      "jpeg_sha256": "00cc1b22d07c50f1afc3735a121e9538606f74f5aaa4de55c01fd6a196f8e99a",
+      "output_equivalent": true,
+      "frame_conversion": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 1.549,
+          "p95_ms": 1.678
+        },
+        "after": {
+          "median_ms": 0.0179375,
+          "p95_ms": 0.021917
+        },
+        "median_reduction_ms": 1.5310625
+      },
+      "adapter_screenshot": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 120.33425,
+          "p95_ms": 139.625375
+        },
+        "after": {
+          "median_ms": 119.027625,
+          "p95_ms": 132.1335
+        },
+        "median_reduction_ms": 1.3066249999999968
+      },
+      "requests_per_adapter_capture": {
+        "status": 1,
+        "frame": 2
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "kind": "ui",
+      "jpeg_bytes": 107948,
+      "jpeg_sha256": "c40d6b1875ae3cacc167e4143f18192b6a0d8c73efef2970128c67fe99a8fe21",
+      "output_equivalent": true,
+      "frame_conversion": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 1.1453335,
+          "p95_ms": 1.178958
+        },
+        "after": {
+          "median_ms": 0.0178335,
+          "p95_ms": 0.022958
+        },
+        "median_reduction_ms": 1.1275
+      },
+      "adapter_screenshot": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 62.2430835,
+          "p95_ms": 66.972875
+        },
+        "after": {
+          "median_ms": 60.7273335,
+          "p95_ms": 64.124791
+        },
+        "median_reduction_ms": 1.515749999999997
+      },
+      "requests_per_adapter_capture": {
+        "status": 1,
+        "frame": 2
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "kind": "detail",
+      "jpeg_bytes": 327141,
+      "jpeg_sha256": "8e352d0a8e6d6f7473b32ba407eaa98503026dbcca6cae38a8c0ca0a4ed0948a",
+      "output_equivalent": true,
+      "frame_conversion": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 4.1963335,
+          "p95_ms": 4.559709
+        },
+        "after": {
+          "median_ms": 0.0207915,
+          "p95_ms": 0.0475
+        },
+        "median_reduction_ms": 4.175542
+      },
+      "adapter_screenshot": {
+        "samples_per_variant": 30,
+        "before": {
+          "median_ms": 152.3959585,
+          "p95_ms": 163.630625
+        },
+        "after": {
+          "median_ms": 148.19158349999998,
+          "p95_ms": 168.387333
+        },
+        "median_reduction_ms": 4.204375000000027
+      },
+      "requests_per_adapter_capture": {
+        "status": 1,
+        "frame": 2
+      }
+    }
+  ]
+}

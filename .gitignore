@@ -1,0 +1,87 @@
+# Project-local remote MCP runtime; never publish credentials or downloaded binaries.
+/.tools/
+/.remote-mcp/
+/.venv-agentic/
+
+# Local recovery, credentials, firmware provisioning and generated build products.
+/backups/
+/config.json
+/state.json
+/agent-token
+/logs/
+/runs/
+/.tmp/
+/wireless.private/
+**/settings.local.h
+**/wifi_config.local.h
+**/platformio_override*.ini
+**/.pio/
+**/__pycache__/
+/firmware/esp32s3_capture/managed_components/
+/firmware/esp32s3_capture/sdkconfig.esp32s3_capture
+/firmware/esp32s3_capture/sdkconfig.esp32s3_capture_check
+
+# Generated test/lint caches and temporary verification directories.
+**/.pytest_cache/
+**/.ruff_cache/
+**/.test-temp/
+**/.pytest-tmp-*/
+**/.pt-tmp/
+
+# ESP-IDF dependencies and build products for any firmware target.
+/firmware/*/managed_components/
+/firmware/*/build/
+
+# Local environments and generated tooling
+.venv/
+.venv-*/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets and runtime state. Documented placeholders can be tracked.
+.env
+.env.*
+*.env
+!.env.example
+!env.example
+*.private
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+agent-token
+mcp-client.json
+.phoneuse.json*
+/captures/
+/recordings/
+/artifacts/
+*.log
+*.sqlite3
+
+# Generated firmware, bundles and model downloads
+*.elf
+*.hex
+*.map
+*.obj
+*.o
+*.bin
+*.uf2
+*.onnx
+*.safetensors
+*.tflite
+*.tar.gz
+*.whl

@@ -1,0 +1,97 @@
+{
+  "timestamp_utc": "2026-11-11T18:24:32.494276+00:00",
+  "synthetic_only": true,
+  "python_socket_guard": true,
+  "python": "3.12.10",
+  "pillow": "13.0.0",
+  "source_sha256": {
+    "before": "9f971e8e90e00034f5cb3ff6ef457be64f4caa05eaf6bdff5a2fbd48e70cd31e",
+    "after": "f9a2ed05e44302fadc79f904abe5afcac768622875812ebeab62c36e56946d4b"
+  },
+  "image_sha256": [
+    "f2f403333f33f7aa300fd5bf5db656f2da1b0b6667dec0b76812407dfc1d1747",
+    "62c6cbcba68760ce65345f75c1d96f7263e2cf99a0cd6e275c3162b8e7d539c4"
+  ],
+  "method": "One generated22-text1280x720panel; independent original/current engines; six alternating pairs per case, first pair excluded; fresh observation IDs each call.",
+  "limits": "Single synthetic UI, CPU OCR+overlay only; no device, Holo or Codex time; two native engines remain resident. Python socket monkeypatches are not OS-level or native-library network isolation.",
+  "cases": [
+    {
+      "case": "identical_fresh_frame",
+      "exact_output_equivalence": true,
+      "first_call_ms": [
+        2719.3645420011308,
+        2015.5157080007484
+      ],
+      "sample_ms": [
+        [
+          1563.099749997491,
+          1441.3385840016417,
+          1648.097958001017,
+          1544.4201250029437,
+          1607.8160000033677
+        ],
+        [
+          22.098333000030834,
+          21.756417001597583,
+          28.380333998939022,
+          22.269249999226304,
+          22.233666997635737
+        ]
+      ],
+      "before_median_ms": 1563.099749997491,
+      "after_median_ms": 22.233666997635737
+    },
+    {
+      "case": "changed_pixel",
+      "exact_output_equivalence": true,
+      "first_call_ms": [
+        1474.8879580001812,
+        22.170291002112208
+      ],
+      "sample_ms": [
+        [
+          1562.9946250010107,
+          1460.3497499992955,
+          1738.9881250019243,
+          1691.224999998667,
+          1668.384332999267
+        ],
+        [
+          1521.6574999976729,
+          1571.4303749991814,
+          1544.0630829980364,
+          1705.9458749972691,
+          1510.2587920009682
+        ]
+      ],
+      "before_median_ms": 1668.384332999267,
+      "after_median_ms": 1544.0630829980364
+    },
+    {
+      "case": "changed_control_epoch",
+      "exact_output_equivalence": true,
+      "first_call_ms": [
+        1813.7624580012925,
+        1615.5100420000963
+      ],
+      "sample_ms": [
+        [
+          1603.6542920010106,
+          1558.1259169994155,
+          1513.0663750023814,
+          1557.28658299995,
+          1519.155124999088
+        ],
+        [
+          1517.859249997855,
+          1641.6655419998278,
+          1560.5054160005238,
+          1569.4023329997435,
+          1603.4198339984869
+        ]
+      ],
+      "before_median_ms": 1557.28658299995,
+      "after_median_ms": 1569.4023329997435
+    }
+  ]
+}

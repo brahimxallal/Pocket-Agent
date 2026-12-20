@@ -1,0 +1,25 @@
+{
+  "_readme": [
+    "Command map for the Pocket HID ESP32-S3 HID firmware (firmware/esp32s3_hid).",
+    "Framing: SYNC_0 SYNC_1 | SEQ (2 bytes, big-endian) | CMD | LEN | PAYLOAD | CRC32 big-endian.",
+    "The firmware keeps its own key/button state, so LocalKVM sends per-input commands:",
+    "  KEY_PRESS 0x10 / KEY_RELEASE 0x11 [usage], MOUSE_MOVE_ABS 0x20 [x16be y16be, 0..32767],",
+    "  MOUSE_BUTTON 0x21 [mask action], MOUSE_CLICK 0x22, MOUSE_SCROLL 0x23 [i8], MOUSE_MOVE_REL 0x24 [i8 i8].",
+    "firmware: CMD_* names from protocol_defs.h (looked up on this PC) or numbers such as \"0x10\".",
+    "verified: keyboard and mouse stay off until this is true."
+  ],
+  "verified": true,
+  "sync": null,
+  "firmware": {
+    "ping": "CMD_PING",
+    "release_all": "CMD_RELEASE_ALL",
+    "key_press": "CMD_KEY_PRESS",
+    "key_release": "CMD_KEY_RELEASE",
+    "mouse_move_abs": "CMD_MOUSE_MOVE_ABS",
+    "mouse_button": "CMD_MOUSE_BUTTON",
+    "mouse_click": "CMD_MOUSE_CLICK",
+    "mouse_scroll": "CMD_MOUSE_SCROLL",
+    "mouse_move_rel": "CMD_MOUSE_MOVE_REL",
+    "stop": "CMD_EMERGENCY_STOP"
+  }
+}

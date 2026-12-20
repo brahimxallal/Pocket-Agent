@@ -1,0 +1,5591 @@
+{
+  "synthetic_only": true,
+  "reports": [
+    {
+      "profile": "q4km",
+      "seed": "20261111",
+      "timeout_seconds": 20,
+      "summary": {
+        "overall": {
+          "count": 60,
+          "hits": 52,
+          "answered": 60,
+          "abstains": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "accuracy": 0.8666666666666667,
+          "abstain_rate": 0.0,
+          "distance_median": 0.00460314029714028,
+          "distance_p90": 0.02649960838530278,
+          "latency_ms_median": 475.3428130006796,
+          "latency_ms_p90": 9887.266641300812
+        },
+        "by_size": {
+          "1080x1920": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.004022589753520648,
+            "distance_p90": 0.019997901702137687,
+            "latency_ms_median": 476.32172950034146,
+            "latency_ms_p90": 9880.604241400943
+          },
+          "1280x1024": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.004723900324816447,
+            "distance_p90": 0.021858077468833684,
+            "latency_ms_median": 432.0385204991908,
+            "latency_ms_p90": 9515.359695899679
+          },
+          "1366x768": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0063928646771752844,
+            "distance_p90": 0.03528234212137789,
+            "latency_ms_median": 437.418000499747,
+            "latency_ms_p90": 9341.079532700678
+          },
+          "1920x1080": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0037873272013456104,
+            "distance_p90": 0.018182412240057753,
+            "latency_ms_median": 475.3428130006796,
+            "latency_ms_p90": 9981.955828800346
+          },
+          "3840x2160": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.005824580759158723,
+            "distance_p90": 0.025978555636816725,
+            "latency_ms_median": 651.2610000008863,
+            "latency_ms_p90": 10037.401762798254
+          }
+        },
+        "by_element_type": {
+          "button": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0026013860869051083,
+            "distance_p90": 0.006497566786899594,
+            "latency_ms_median": 463.06560449920653,
+            "latency_ms_p90": 9389.296991600713
+          },
+          "checkbox": {
+            "count": 11,
+            "hits": 6,
+            "answered": 11,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.5454545454545454,
+            "abstain_rate": 0.0,
+            "distance_median": 0.021025633269145833,
+            "distance_p90": 0.035692202688968305,
+            "latency_ms_median": 478.0194589984603,
+            "latency_ms_p90": 9996.215250001114
+          },
+          "icon_button": {
+            "count": 9,
+            "hits": 6,
+            "answered": 9,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0036603225442642046,
+            "distance_p90": 0.024473524107344803,
+            "latency_ms_median": 672.8031250022468,
+            "latency_ms_p90": 9591.313341599744
+          },
+          "menu_item": {
+            "count": 7,
+            "hits": 7,
+            "answered": 7,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0019392564201873145,
+            "distance_p90": 0.003296112599012471,
+            "latency_ms_median": 459.4014590002189,
+            "latency_ms_p90": 10085.090158000094
+          },
+          "tab": {
+            "count": 9,
+            "hits": 9,
+            "answered": 9,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0032258895419140436,
+            "distance_p90": 0.005893464870592122,
+            "latency_ms_median": 472.6661670028989,
+            "latency_ms_p90": 9648.345333198813
+          },
+          "text_field": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.008623419789337963,
+            "distance_p90": 0.030575494387902302,
+            "latency_ms_median": 450.80864600095083,
+            "latency_ms_p90": 647.5219834002928
+          }
+        }
+      },
+      "cases": [
+        {
+          "target_id": "e005",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "text_field",
+          "box": [
+            434,
+            82,
+            596,
+            108
+          ],
+          "prediction": [
+            501.0,
+            93.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.006419760131427878,
+          "latency_ms": 9995.091958000557,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the search field in the Terminal window"
+        },
+        {
+          "target_id": "e096",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            823,
+            651,
+            900,
+            680
+          ],
+          "prediction": [
+            866.0,
+            660.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0032258895419140436,
+          "latency_ms": 472.6661670028989,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the General tab in the Files window"
+        },
+        {
+          "target_id": "e130",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "button",
+          "box": [
+            94,
+            1042,
+            176,
+            1074
+          ],
+          "prediction": [
+            136.0,
+            1054.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001871665625140085,
+          "latency_ms": 450.18679200074985,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the Terminal button in the taskbar"
+        },
+        {
+          "target_id": "e033",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "icon_button",
+          "box": [
+            855,
+            92,
+            881,
+            118
+          ],
+          "prediction": [
+            904.0,
+            104.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.016348344905243,
+          "latency_ms": 478.24941700309864,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the first plus button from the left in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e009",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            18,
+            90,
+            70,
+            111
+          ],
+          "prediction": [
+            36.0,
+            101.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.005114955231779128,
+          "latency_ms": 9308.194582998112,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Files tab in the Calendar window"
+        },
+        {
+          "target_id": "e117",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            1033,
+            485,
+            1288,
+            505
+          ],
+          "prediction": [
+            1081.0,
+            492.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.05076698783068136,
+          "latency_ms": 453.12249999915366,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Username field in the form of the Files window"
+        },
+        {
+          "target_id": "e080",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            297,
+            690,
+            360,
+            711
+          ],
+          "prediction": [
+            329.0,
+            700.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0004512220072100849,
+          "latency_ms": 430.4047499972512,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Save button in the Notes window"
+        },
+        {
+          "target_id": "e123",
+          "width": 1366,
+          "height": 768,
+          "element_type": "checkbox",
+          "box": [
+            958,
+            639,
+            1045,
+            652
+          ],
+          "prediction": [
+            964.0,
+            604.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.035692202688968305,
+          "latency_ms": 466.02558299855446,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the 'Remember me' checkbox in the form of the Files window"
+        },
+        {
+          "target_id": "e012",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "icon_button",
+          "box": [
+            199,
+            137,
+            223,
+            161
+          ],
+          "prediction": [
+            212.0,
+            150.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0008627462974597387,
+          "latency_ms": 9517.764374999388,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the second trash can icon from the left in the top toolbar of the Settings window"
+        },
+        {
+          "target_id": "e002",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "menu_item",
+          "box": [
+            123,
+            112,
+            163,
+            130
+          ],
+          "prediction": [
+            142.0,
+            119.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0013641216714249576,
+          "latency_ms": 418.1113329977961,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the Edit menu"
+        },
+        {
+          "target_id": "e021",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            189,
+            236,
+            511,
+            260
+          ],
+          "prediction": [
+            334.0,
+            247.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.009779905716866226,
+          "latency_ms": 418.34962500070105,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the Server field in the Settings window"
+        },
+        {
+          "target_id": "e020",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "checkbox",
+          "box": [
+            94,
+            212,
+            187,
+            227
+          ],
+          "prediction": [
+            97.0,
+            216.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02662309824630615,
+          "latency_ms": 424.9746670029708,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the 'Enable sync' checkbox in the Settings window"
+        },
+        {
+          "target_id": "e032",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "icon_button",
+          "box": [
+            223,
+            702,
+            249,
+            728
+          ],
+          "prediction": [
+            233.0,
+            716.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001435502005311572,
+          "latency_ms": 9885.509208001167,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the first gear icon from the left in the top toolbar of the Mail window"
+        },
+        {
+          "target_id": "e061",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "text_field",
+          "box": [
+            267,
+            1427,
+            607,
+            1454
+          ],
+          "prediction": [
+            444.0,
+            1442.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003249755881166217,
+          "latency_ms": 440.2349999982107,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the Server field in the Terminal window"
+        },
+        {
+          "target_id": "e018",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            32,
+            443,
+            120,
+            460
+          ],
+          "prediction": [
+            40.0,
+            470.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.01837358453427942,
+          "latency_ms": 482.62337500273134,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the 'Auto save' checkbox in the Music window"
+        },
+        {
+          "target_id": "e022",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            867,
+            540,
+            951,
+            569
+          ],
+          "prediction": [
+            897.0,
+            553.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.005489739552663958,
+          "latency_ms": 470.0200839979516,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the Next button in the button bar"
+        },
+        {
+          "target_id": "e007",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "menu_item",
+          "box": [
+            966,
+            248,
+            1063,
+            288
+          ],
+          "prediction": [
+            1021.0,
+            261.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0021681545906708653,
+          "latency_ms": 10126.40270799966,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Help menu in the menu bar"
+        },
+        {
+          "target_id": "e027",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "button",
+          "box": [
+            188,
+            2084,
+            360,
+            2148
+          ],
+          "prediction": [
+            273.0,
+            2119.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.000717751002655786,
+          "latency_ms": 605.9695000003558,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Calendar button in the taskbar"
+        },
+        {
+          "target_id": "e022",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "text_field",
+          "box": [
+            564,
+            783,
+            1244,
+            835
+          ],
+          "prediction": [
+            810.0,
+            801.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02141257076144557,
+          "latency_ms": 621.3982089975616,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Server field in the form"
+        },
+        {
+          "target_id": "e012",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            528,
+            302,
+            580,
+            354
+          ],
+          "prediction": [
+            561.0,
+            326.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001652386897675888,
+          "latency_ms": 672.8031250022468,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the third gear icon from the left in the top toolbar of the Calendar window"
+        },
+        {
+          "target_id": "e006",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "menu_item",
+          "box": [
+            304,
+            47,
+            375,
+            68
+          ],
+          "prediction": [
+            348.0,
+            55.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.004021968194421771,
+          "latency_ms": 10057.548458000383,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Window menu in the Music window"
+        },
+        {
+          "target_id": "e065",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "button",
+          "box": [
+            1695,
+            935,
+            1779,
+            964
+          ],
+          "prediction": [
+            1730.0,
+            946.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0035526862082694496,
+          "latency_ms": 439.1867499980435,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Search button"
+        },
+        {
+          "target_id": "e044",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "checkbox",
+          "box": [
+            670,
+            220,
+            775,
+            237
+          ],
+          "prediction": [
+            682.0,
+            228.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.018386197499481612,
+          "latency_ms": 478.0194589984603,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the 'Start at login' checkbox in the Settings window"
+        },
+        {
+          "target_id": "e061",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            1371,
+            124,
+            1446,
+            153
+          ],
+          "prediction": [
+            1404.0,
+            136.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002336827960980845,
+          "latency_ms": 442.0687079982599,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Privacy tab in the Contacts window"
+        },
+        {
+          "target_id": "e066",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            122,
+            739,
+            172,
+            764
+          ],
+          "prediction": [
+            152.0,
+            750.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0033311065486701314,
+          "latency_ms": 9344.733416000963,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Photos button in the taskbar"
+        },
+        {
+          "target_id": "e038",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            784,
+            226,
+            1039,
+            246
+          ],
+          "prediction": [
+            862.0,
+            237.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.031593597013064155,
+          "latency_ms": 420.439958001225,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Server field in the Photos window"
+        },
+        {
+          "target_id": "e015",
+          "width": 1366,
+          "height": 768,
+          "element_type": "checkbox",
+          "box": [
+            89,
+            228,
+            164,
+            241
+          ],
+          "prediction": [
+            94.0,
+            235.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02074149335167901,
+          "latency_ms": 436.9937920018856,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the 'Start at login' checkbox in the form of the Editor window"
+        },
+        {
+          "target_id": "e008",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            83,
+            126,
+            137,
+            147
+          ],
+          "prediction": [
+            97.0,
+            131.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.009007503425844094,
+          "latency_ms": 395.4451660029008,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Privacy tab in the Editor window"
+        },
+        {
+          "target_id": "e045",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "icon_button",
+          "box": [
+            53,
+            588,
+            77,
+            612
+          ],
+          "prediction": [
+            59.0,
+            600.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0036603225442642046,
+          "latency_ms": 9493.717584002297,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the first plus button from the left in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e058",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "button",
+          "box": [
+            523,
+            881,
+            603,
+            907
+          ],
+          "prediction": [
+            552.0,
+            892.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.006820608357124788,
+          "latency_ms": 433.26287499803584,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the Next button in the button bar"
+        },
+        {
+          "target_id": "e043",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "menu_item",
+          "box": [
+            176,
+            563,
+            227,
+            581
+          ],
+          "prediction": [
+            206.0,
+            571.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0028122088687396038,
+          "latency_ms": 430.8141660003457,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the Insert menu in the Editor window"
+        },
+        {
+          "target_id": "e044",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            419,
+            588,
+            610,
+            612
+          ],
+          "prediction": [
+            500.0,
+            600.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.008845779481971829,
+          "latency_ms": 466.46508399862796,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the search field in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e124",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            565,
+            1533,
+            670,
+            1550
+          ],
+          "prediction": [
+            573.0,
+            1548.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.020414938157315817,
+          "latency_ms": 9836.45954199892,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the 'Start at login' checkbox in the Contacts window"
+        },
+        {
+          "target_id": "e002",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "menu_item",
+          "box": [
+            80,
+            89,
+            124,
+            110
+          ],
+          "prediction": [
+            98.0,
+            98.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0019392564201873145,
+          "latency_ms": 459.4014590002189,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the Edit menu in the menu bar of the Terminal window"
+        },
+        {
+          "target_id": "e064",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            330,
+            1197,
+            414,
+            1226
+          ],
+          "prediction": [
+            368.0,
+            1212.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018299131842213197,
+          "latency_ms": 456.11112500046147,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the Next button in the Calendar window"
+        },
+        {
+          "target_id": "e072",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "icon_button",
+          "box": [
+            590,
+            789,
+            616,
+            815
+          ],
+          "prediction": [
+            595.0,
+            799.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003878512840374629,
+          "latency_ms": 489.00774999856367,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the plus button in the top toolbar of the Mail window"
+        },
+        {
+          "target_id": "e015",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "checkbox",
+          "box": [
+            387,
+            284,
+            590,
+            314
+          ],
+          "prediction": [
+            396.0,
+            294.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.021025633269145833,
+          "latency_ms": 10041.978041997936,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the 'Start at login' checkbox in the Music window"
+        },
+        {
+          "target_id": "e073",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "tab",
+          "box": [
+            2716,
+            1252,
+            2866,
+            1308
+          ],
+          "prediction": [
+            2769.0,
+            1277.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.005039613927613894,
+          "latency_ms": 652.0973750011763,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the Display tab in the tab strip"
+        },
+        {
+          "target_id": "e016",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "text_field",
+          "box": [
+            587,
+            334,
+            1267,
+            386
+          ],
+          "prediction": [
+            964.0,
+            359.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0084010600967041,
+          "latency_ms": 650.4246250005963,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the Username field in the form"
+        },
+        {
+          "target_id": "e064",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            2173,
+            1178,
+            2225,
+            1230
+          ],
+          "prediction": [
+            2450.0,
+            1201.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.05697424091575197,
+          "latency_ms": 696.4427909988444,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the second gear icon from the left in the top toolbar of the Photos window"
+        },
+        {
+          "target_id": "e059",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            121,
+            724,
+            215,
+            753
+          ],
+          "prediction": [
+            175.0,
+            735.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0035526862082694496,
+          "latency_ms": 9863.730665998446,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the Advanced tab in the Music window"
+        },
+        {
+          "target_id": "e003",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "menu_item",
+          "box": [
+            327,
+            67,
+            376,
+            88
+          ],
+          "prediction": [
+            348.0,
+            77.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0016049400328569695,
+          "latency_ms": 436.5211250005814,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the View menu in the Editor window"
+        },
+        {
+          "target_id": "e063",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "checkbox",
+          "box": [
+            129,
+            832,
+            244,
+            849
+          ],
+          "prediction": [
+            98.0,
+            838.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.04019021087013218,
+          "latency_ms": 439.4705420017999,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the 'Remember me' checkbox"
+        },
+        {
+          "target_id": "e051",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "text_field",
+          "box": [
+            642,
+            687,
+            882,
+            713
+          ],
+          "prediction": [
+            751.0,
+            698.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0050752660118135,
+          "latency_ms": 498.5579999993206,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the search field in the top toolbar of the Music window"
+        },
+        {
+          "target_id": "e018",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            990,
+            644,
+            1053,
+            665
+          ],
+          "prediction": [
+            1019.0,
+            654.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0016269040836137426,
+          "latency_ms": 9394.248500000685,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Cancel button in the Calendar window"
+        },
+        {
+          "target_id": "e007",
+          "width": 1366,
+          "height": 768,
+          "element_type": "icon_button",
+          "box": [
+            152,
+            56,
+            171,
+            75
+          ],
+          "prediction": [
+            173.0,
+            62.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.007670774122571442,
+          "latency_ms": 437.8422089976084,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the second gear icon from the left in the top toolbar of the Calendar window"
+        },
+        {
+          "target_id": "e015",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            211,
+            136,
+            466,
+            156
+          ],
+          "prediction": [
+            343.0,
+            143.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0034511847295900905,
+          "latency_ms": 412.5635419986793,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Subject field in the Calendar window"
+        },
+        {
+          "target_id": "e009",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            130,
+            83,
+            196,
+            104
+          ],
+          "prediction": [
+            158.0,
+            93.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0032065348336530264,
+          "latency_ms": 401.8255000009958,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Advanced tab in the tab strip"
+        },
+        {
+          "target_id": "e014",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "tab",
+          "box": [
+            191,
+            150,
+            267,
+            176
+          ],
+          "prediction": [
+            232.0,
+            160.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0025882388923792157,
+          "latency_ms": 9594.498999998905,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the Network tab in the tab strip"
+        },
+        {
+          "target_id": "e018",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "checkbox",
+          "box": [
+            124,
+            190,
+            210,
+            205
+          ],
+          "prediction": [
+            129.0,
+            196.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02320009655238562,
+          "latency_ms": 442.08829200215405,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the 'Dark mode' checkbox in the Calendar window"
+        },
+        {
+          "target_id": "e007",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            754,
+            115,
+            982,
+            139
+          ],
+          "prediction": [
+            859.0,
+            124.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.005787478105368689,
+          "latency_ms": 410.1116659985564,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the search field in the top toolbar"
+        },
+        {
+          "target_id": "e026",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "button",
+          "box": [
+            89,
+            988,
+            169,
+            1018
+          ],
+          "prediction": [
+            129.0,
+            1001.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001220107514754735,
+          "latency_ms": 408.89258300012443,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the Calendar button in the taskbar"
+        },
+        {
+          "target_id": "e061",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            388,
+            1759,
+            472,
+            1788
+          ],
+          "prediction": [
+            422.0,
+            1778.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.004166666666666667,
+          "latency_ms": 9903.083540997613,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Next button"
+        },
+        {
+          "target_id": "e041",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            574,
+            258,
+            668,
+            275
+          ],
+          "prediction": [
+            584.0,
+            242.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.020144395088421103,
+          "latency_ms": 483.234999999695,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the 'Dark mode' checkbox in the Browser window"
+        },
+        {
+          "target_id": "e037",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "tab",
+          "box": [
+            903,
+            123,
+            980,
+            152
+          ],
+          "prediction": [
+            935.0,
+            136.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0030281947976109913,
+          "latency_ms": 427.7311660007399,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Display tab in the Browser window"
+        },
+        {
+          "target_id": "e084",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "text_field",
+          "box": [
+            671,
+            1397,
+            1011,
+            1424
+          ],
+          "prediction": [
+            800.0,
+            1407.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.01867946122558695,
+          "latency_ms": 448.494792002748,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Password field in the form"
+        },
+        {
+          "target_id": "e008",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "checkbox",
+          "box": [
+            538,
+            341,
+            706,
+            371
+          ],
+          "prediction": [
+            541.0,
+            272.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.02648588728963574,
+          "latency_ms": 9996.215250001114,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the 'Auto save' checkbox in the form"
+        },
+        {
+          "target_id": "e010",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "button",
+          "box": [
+            3289,
+            1689,
+            3457,
+            1745
+          ],
+          "prediction": [
+            3345.0,
+            1709.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.006609547590703552,
+          "latency_ms": 593.8005839998368,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the Open button in the Browser window"
+        },
+        {
+          "target_id": "e011",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            16,
+            2084,
+            80,
+            2148
+          ],
+          "prediction": [
+            61.0,
+            2112.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0030871637927955236,
+          "latency_ms": 568.519959000696,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the magnifier icon in the taskbar"
+        },
+        {
+          "target_id": "e001",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "menu_item",
+          "box": [
+            518,
+            197,
+            600,
+            237
+          ],
+          "prediction": [
+            561.0,
+            210.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001652386897675888,
+          "latency_ms": 572.2644580018823,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the File menu"
+        }
+      ],
+      "timings": [
+        {
+          "new_image": true,
+          "ms": 9995.091958000557
+        },
+        {
+          "new_image": false,
+          "ms": 472.6661670028989
+        },
+        {
+          "new_image": false,
+          "ms": 450.18679200074985
+        },
+        {
+          "new_image": false,
+          "ms": 478.24941700309864
+        },
+        {
+          "new_image": true,
+          "ms": 9308.194582998112
+        },
+        {
+          "new_image": false,
+          "ms": 453.12249999915366
+        },
+        {
+          "new_image": false,
+          "ms": 430.4047499972512
+        },
+        {
+          "new_image": false,
+          "ms": 466.02558299855446
+        },
+        {
+          "new_image": true,
+          "ms": 9517.764374999388
+        },
+        {
+          "new_image": false,
+          "ms": 418.1113329977961
+        },
+        {
+          "new_image": false,
+          "ms": 418.34962500070105
+        },
+        {
+          "new_image": false,
+          "ms": 424.9746670029708
+        },
+        {
+          "new_image": true,
+          "ms": 9885.509208001167
+        },
+        {
+          "new_image": false,
+          "ms": 440.2349999982107
+        },
+        {
+          "new_image": false,
+          "ms": 482.62337500273134
+        },
+        {
+          "new_image": false,
+          "ms": 470.0200839979516
+        },
+        {
+          "new_image": true,
+          "ms": 10126.40270799966
+        },
+        {
+          "new_image": false,
+          "ms": 605.9695000003558
+        },
+        {
+          "new_image": false,
+          "ms": 621.3982089975616
+        },
+        {
+          "new_image": false,
+          "ms": 672.8031250022468
+        },
+        {
+          "new_image": true,
+          "ms": 10057.548458000383
+        },
+        {
+          "new_image": false,
+          "ms": 439.1867499980435
+        },
+        {
+          "new_image": false,
+          "ms": 478.0194589984603
+        },
+        {
+          "new_image": false,
+          "ms": 442.0687079982599
+        },
+        {
+          "new_image": true,
+          "ms": 9344.733416000963
+        },
+        {
+          "new_image": false,
+          "ms": 420.439958001225
+        },
+        {
+          "new_image": false,
+          "ms": 436.9937920018856
+        },
+        {
+          "new_image": false,
+          "ms": 395.4451660029008
+        },
+        {
+          "new_image": true,
+          "ms": 9493.717584002297
+        },
+        {
+          "new_image": false,
+          "ms": 433.26287499803584
+        },
+        {
+          "new_image": false,
+          "ms": 430.8141660003457
+        },
+        {
+          "new_image": false,
+          "ms": 466.46508399862796
+        },
+        {
+          "new_image": true,
+          "ms": 9836.45954199892
+        },
+        {
+          "new_image": false,
+          "ms": 459.4014590002189
+        },
+        {
+          "new_image": false,
+          "ms": 456.11112500046147
+        },
+        {
+          "new_image": false,
+          "ms": 489.00774999856367
+        },
+        {
+          "new_image": true,
+          "ms": 10041.978041997936
+        },
+        {
+          "new_image": false,
+          "ms": 652.0973750011763
+        },
+        {
+          "new_image": false,
+          "ms": 650.4246250005963
+        },
+        {
+          "new_image": false,
+          "ms": 696.4427909988444
+        },
+        {
+          "new_image": true,
+          "ms": 9863.730665998446
+        },
+        {
+          "new_image": false,
+          "ms": 436.5211250005814
+        },
+        {
+          "new_image": false,
+          "ms": 439.4705420017999
+        },
+        {
+          "new_image": false,
+          "ms": 498.5579999993206
+        },
+        {
+          "new_image": true,
+          "ms": 9394.248500000685
+        },
+        {
+          "new_image": false,
+          "ms": 437.8422089976084
+        },
+        {
+          "new_image": false,
+          "ms": 412.5635419986793
+        },
+        {
+          "new_image": false,
+          "ms": 401.8255000009958
+        },
+        {
+          "new_image": true,
+          "ms": 9594.498999998905
+        },
+        {
+          "new_image": false,
+          "ms": 442.08829200215405
+        },
+        {
+          "new_image": false,
+          "ms": 410.1116659985564
+        },
+        {
+          "new_image": false,
+          "ms": 408.89258300012443
+        },
+        {
+          "new_image": true,
+          "ms": 9903.083540997613
+        },
+        {
+          "new_image": false,
+          "ms": 483.234999999695
+        },
+        {
+          "new_image": false,
+          "ms": 427.7311660007399
+        },
+        {
+          "new_image": false,
+          "ms": 448.494792002748
+        },
+        {
+          "new_image": true,
+          "ms": 9996.215250001114
+        },
+        {
+          "new_image": false,
+          "ms": 593.8005839998368
+        },
+        {
+          "new_image": false,
+          "ms": 568.519959000696
+        },
+        {
+          "new_image": false,
+          "ms": 572.2644580018823
+        }
+      ]
+    },
+    {
+      "profile": "iq4xs",
+      "seed": "20261111",
+      "timeout_seconds": 20,
+      "summary": {
+        "overall": {
+          "count": 60,
+          "hits": 52,
+          "answered": 59,
+          "abstains": 0,
+          "timeouts": 1,
+          "errors": 0,
+          "accuracy": 0.8666666666666667,
+          "abstain_rate": 0.0,
+          "distance_median": 0.002941607594684352,
+          "distance_p90": 0.021557068113914928,
+          "latency_ms_median": 466.73249999912514,
+          "latency_ms_p90": 8958.287687800475
+        },
+        "by_size": {
+          "1080x1920": {
+            "count": 12,
+            "hits": 9,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.75,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0023502498297670307,
+            "distance_p90": 0.020407253004255305,
+            "latency_ms_median": 456.5425625005446,
+            "latency_ms_p90": 8953.950433600403
+          },
+          "1280x1024": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0027702261057947594,
+            "distance_p90": 0.020836447236825754,
+            "latency_ms_median": 426.87147950164217,
+            "latency_ms_p90": 8830.60262890067
+          },
+          "1366x768": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.002915419082757173,
+            "distance_p90": 0.023612758148461734,
+            "latency_ms_median": 427.008979000675,
+            "latency_ms_p90": 8776.168854101343
+          },
+          "1920x1080": {
+            "count": 12,
+            "hits": 9,
+            "answered": 11,
+            "abstains": 0,
+            "timeouts": 1,
+            "errors": 0,
+            "accuracy": 0.75,
+            "abstain_rate": 0.0,
+            "distance_median": 0.003865207439787443,
+            "distance_p90": 0.018397401764689344,
+            "latency_ms_median": 469.61362500042014,
+            "latency_ms_p90": 15525.736895900267
+          },
+          "3840x2160": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0026217489926039002,
+            "distance_p90": 0.024379964590010097,
+            "latency_ms_median": 636.92135400197,
+            "latency_ms_p90": 9077.02815390112
+          }
+        },
+        "by_element_type": {
+          "button": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0011774857476928293,
+            "distance_p90": 0.003213703350132595,
+            "latency_ms_median": 446.5262495014031,
+            "latency_ms_p90": 8787.483074699776
+          },
+          "checkbox": {
+            "count": 11,
+            "hits": 7,
+            "answered": 11,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.6363636363636364,
+            "abstain_rate": 0.0,
+            "distance_median": 0.02105501493642225,
+            "distance_p90": 0.024749403440408744,
+            "latency_ms_median": 454.4509580009617,
+            "latency_ms_p90": 9073.884417000954
+          },
+          "icon_button": {
+            "count": 9,
+            "hits": 6,
+            "answered": 9,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0027612432393467464,
+            "distance_p90": 0.02394318749520741,
+            "latency_ms_median": 634.8146250020363,
+            "latency_ms_p90": 8852.903133000655
+          },
+          "menu_item": {
+            "count": 7,
+            "hits": 7,
+            "answered": 7,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0018299131842213197,
+            "distance_p90": 0.003296112599012471,
+            "latency_ms_median": 458.6341670001275,
+            "latency_ms_p90": 8968.313808600215
+          },
+          "tab": {
+            "count": 9,
+            "hits": 9,
+            "answered": 9,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0019291593684562299,
+            "distance_p90": 0.0037289210306241088,
+            "latency_ms_median": 639.0280830019037,
+            "latency_ms_p90": 10349.104550000631
+          },
+          "text_field": {
+            "count": 12,
+            "hits": 11,
+            "answered": 11,
+            "abstains": 0,
+            "timeouts": 1,
+            "errors": 0,
+            "accuracy": 0.9166666666666666,
+            "abstain_rate": 0.0,
+            "distance_median": 0.006130964383840003,
+            "distance_p90": 0.016177930923964412,
+            "latency_ms_median": 445.66631250017963,
+            "latency_ms_p90": 636.8068118990777
+          }
+        }
+      },
+      "cases": [
+        {
+          "target_id": "e005",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "text_field",
+          "box": [
+            434,
+            82,
+            596,
+            108
+          ],
+          "prediction": null,
+          "hit": false,
+          "abstained": false,
+          "norm_distance": null,
+          "latency_ms": 20021.517875000427,
+          "status": "timeout",
+          "error": "grounding_timeout",
+          "image": "images/screen_0000.png",
+          "description": "the search field in the Terminal window"
+        },
+        {
+          "target_id": "e096",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            823,
+            651,
+            900,
+            680
+          ],
+          "prediction": [
+            866.0,
+            660.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0032258895419140436,
+          "latency_ms": 16262.418250000337,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the General tab in the Files window"
+        },
+        {
+          "target_id": "e130",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "button",
+          "box": [
+            94,
+            1042,
+            176,
+            1074
+          ],
+          "prediction": [
+            136.0,
+            1059.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0006419760131427879,
+          "latency_ms": 445.2571660003741,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the Terminal button in the taskbar"
+        },
+        {
+          "target_id": "e033",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "icon_button",
+          "box": [
+            855,
+            92,
+            881,
+            118
+          ],
+          "prediction": [
+            904.0,
+            103.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.016367241091367866,
+          "latency_ms": 468.79400000034366,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the first plus button from the left in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e009",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            18,
+            90,
+            70,
+            111
+          ],
+          "prediction": [
+            42.0,
+            101.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001315526908968772,
+          "latency_ms": 8711.328166002204,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Files tab in the Calendar window"
+        },
+        {
+          "target_id": "e117",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            1033,
+            485,
+            1288,
+            505
+          ],
+          "prediction": [
+            1081.0,
+            492.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.05076698783068136,
+          "latency_ms": 451.5575000004901,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Username field in the form of the Files window"
+        },
+        {
+          "target_id": "e080",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            297,
+            690,
+            360,
+            711
+          ],
+          "prediction": [
+            329.0,
+            700.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0004512220072100849,
+          "latency_ms": 417.9519169993,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Save button in the Notes window"
+        },
+        {
+          "target_id": "e123",
+          "width": 1366,
+          "height": 768,
+          "element_type": "checkbox",
+          "box": [
+            958,
+            639,
+            1045,
+            652
+          ],
+          "prediction": [
+            964.0,
+            646.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02393178757032648,
+          "latency_ms": 451.9586669994169,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the 'Remember me' checkbox in the form of the Files window"
+        },
+        {
+          "target_id": "e012",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "icon_button",
+          "box": [
+            199,
+            137,
+            223,
+            161
+          ],
+          "prediction": [
+            211.0,
+            146.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018301612721321023,
+          "latency_ms": 8783.49929199976,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the second trash can icon from the left in the top toolbar of the Settings window"
+        },
+        {
+          "target_id": "e002",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "menu_item",
+          "box": [
+            123,
+            112,
+            163,
+            130
+          ],
+          "prediction": [
+            142.0,
+            121.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0006100537573773675,
+          "latency_ms": 404.883916999097,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the Edit menu"
+        },
+        {
+          "target_id": "e021",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            189,
+            236,
+            511,
+            260
+          ],
+          "prediction": [
+            360.0,
+            249.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.006130964383840003,
+          "latency_ms": 411.01258299750043,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the Server field in the Settings window"
+        },
+        {
+          "target_id": "e020",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "checkbox",
+          "box": [
+            94,
+            212,
+            187,
+            227
+          ],
+          "prediction": [
+            104.0,
+            216.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02236909992766658,
+          "latency_ms": 430.5852090001281,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the 'Enable sync' checkbox in the Settings window"
+        },
+        {
+          "target_id": "e032",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "icon_button",
+          "box": [
+            223,
+            702,
+            249,
+            728
+          ],
+          "prediction": [
+            206.0,
+            716.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.013625931427008737,
+          "latency_ms": 8921.170333000191,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the first gear icon from the left in the top toolbar of the Mail window"
+        },
+        {
+          "target_id": "e061",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "text_field",
+          "box": [
+            267,
+            1427,
+            607,
+            1454
+          ],
+          "prediction": [
+            433.0,
+            1442.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0019392564201873145,
+          "latency_ms": 439.10875000074157,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the Server field in the Terminal window"
+        },
+        {
+          "target_id": "e018",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            32,
+            443,
+            120,
+            460
+          ],
+          "prediction": [
+            37.0,
+            476.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.020907385699523936,
+          "latency_ms": 454.4509580009617,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the 'Auto save' checkbox in the Music window"
+        },
+        {
+          "target_id": "e022",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            867,
+            540,
+            951,
+            569
+          ],
+          "prediction": [
+            897.0,
+            553.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.005489739552663958,
+          "latency_ms": 447.795333002432,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the Next button in the button bar"
+        },
+        {
+          "target_id": "e007",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "menu_item",
+          "box": [
+            966,
+            248,
+            1063,
+            288
+          ],
+          "prediction": [
+            1018.0,
+            261.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0017763431041347248,
+          "latency_ms": 9077.377458001138,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Help menu in the menu bar"
+        },
+        {
+          "target_id": "e027",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "button",
+          "box": [
+            188,
+            2084,
+            360,
+            2148
+          ],
+          "prediction": [
+            273.0,
+            2112.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0009358328125700426,
+          "latency_ms": 585.2255829995556,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Calendar button in the taskbar"
+        },
+        {
+          "target_id": "e022",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "text_field",
+          "box": [
+            564,
+            783,
+            1244,
+            835
+          ],
+          "prediction": [
+            914.0,
+            801.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0029066700242269556,
+          "latency_ms": 600.4616249992978,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Server field in the form"
+        },
+        {
+          "target_id": "e012",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            528,
+            302,
+            580,
+            354
+          ],
+          "prediction": [
+            557.0,
+            326.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0008183620545683932,
+          "latency_ms": 634.8146250020363,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the third gear icon from the left in the top toolbar of the Calendar window"
+        },
+        {
+          "target_id": "e006",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "menu_item",
+          "box": [
+            304,
+            47,
+            375,
+            68
+          ],
+          "prediction": [
+            348.0,
+            55.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.004021968194421771,
+          "latency_ms": 8895.6047089996,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Window menu in the Music window"
+        },
+        {
+          "target_id": "e065",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "button",
+          "box": [
+            1695,
+            935,
+            1779,
+            964
+          ],
+          "prediction": [
+            1730.0,
+            951.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003249755881166217,
+          "latency_ms": 437.15175000033923,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Search button"
+        },
+        {
+          "target_id": "e044",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "checkbox",
+          "box": [
+            670,
+            220,
+            775,
+            237
+          ],
+          "prediction": [
+            682.0,
+            227.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.018397401764689344,
+          "latency_ms": 470.4332500004966,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the 'Start at login' checkbox in the Settings window"
+        },
+        {
+          "target_id": "e061",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            1371,
+            124,
+            1446,
+            153
+          ],
+          "prediction": [
+            1417.0,
+            138.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003865207439787443,
+          "latency_ms": 441.8917920011154,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Privacy tab in the Contacts window"
+        },
+        {
+          "target_id": "e066",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            122,
+            739,
+            172,
+            764
+          ],
+          "prediction": [
+            148.0,
+            751.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0007134446365883934,
+          "latency_ms": 8783.373375001247,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Photos button in the taskbar"
+        },
+        {
+          "target_id": "e038",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            784,
+            226,
+            1039,
+            246
+          ],
+          "prediction": [
+            889.0,
+            234.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.014414406905468125,
+          "latency_ms": 412.7169999992475,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Server field in the Photos window"
+        },
+        {
+          "target_id": "e015",
+          "width": 1366,
+          "height": 768,
+          "element_type": "checkbox",
+          "box": [
+            89,
+            228,
+            164,
+            241
+          ],
+          "prediction": [
+            94.0,
+            234.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02074149335167901,
+          "latency_ms": 432.69983299978776,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the 'Start at login' checkbox in the form of the Editor window"
+        },
+        {
+          "target_id": "e008",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            83,
+            126,
+            137,
+            147
+          ],
+          "prediction": [
+            111.0,
+            137.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0007134446365883934,
+          "latency_ms": 394.68899999701534,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Privacy tab in the Editor window"
+        },
+        {
+          "target_id": "e045",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "icon_button",
+          "box": [
+            53,
+            588,
+            77,
+            612
+          ],
+          "prediction": [
+            61.0,
+            602.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002728243342849915,
+          "latency_ms": 8835.83633300077,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the first plus button from the left in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e058",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "button",
+          "box": [
+            523,
+            881,
+            603,
+            907
+          ],
+          "prediction": [
+            561.0,
+            894.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001220107514754735,
+          "latency_ms": 419.5062920007331,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the Next button in the button bar"
+        },
+        {
+          "target_id": "e043",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "menu_item",
+          "box": [
+            176,
+            563,
+            227,
+            581
+          ],
+          "prediction": [
+            206.0,
+            571.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0028122088687396038,
+          "latency_ms": 423.15775000315625,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the Insert menu in the Editor window"
+        },
+        {
+          "target_id": "e044",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            419,
+            588,
+            610,
+            612
+          ],
+          "prediction": [
+            488.0,
+            599.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.016177930923964412,
+          "latency_ms": 464.6709999979066,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the search field in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e124",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            565,
+            1533,
+            670,
+            1550
+          ],
+          "prediction": [
+            573.0,
+            1551.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.020655771513110963,
+          "latency_ms": 8964.542875000916,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the 'Start at login' checkbox in the Contacts window"
+        },
+        {
+          "target_id": "e002",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "menu_item",
+          "box": [
+            80,
+            89,
+            124,
+            110
+          ],
+          "prediction": [
+            98.0,
+            100.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018299131842213197,
+          "latency_ms": 458.6341670001275,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the Edit menu in the menu bar of the Terminal window"
+        },
+        {
+          "target_id": "e064",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            330,
+            1197,
+            414,
+            1226
+          ],
+          "prediction": [
+            368.0,
+            1212.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018299131842213197,
+          "latency_ms": 444.96137500027544,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the Next button in the Calendar window"
+        },
+        {
+          "target_id": "e072",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "icon_button",
+          "box": [
+            590,
+            789,
+            616,
+            815
+          ],
+          "prediction": [
+            597.0,
+            803.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0027612432393467464,
+          "latency_ms": 482.6684170002409,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the plus button in the top toolbar of the Mail window"
+        },
+        {
+          "target_id": "e015",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "checkbox",
+          "box": [
+            387,
+            284,
+            590,
+            314
+          ],
+          "prediction": [
+            396.0,
+            292.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02105501493642225,
+          "latency_ms": 9073.884417000954,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the 'Start at login' checkbox in the Music window"
+        },
+        {
+          "target_id": "e073",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "tab",
+          "box": [
+            2716,
+            1252,
+            2866,
+            1308
+          ],
+          "prediction": [
+            2807.0,
+            1277.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003694849428333275,
+          "latency_ms": 639.0280830019037,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the Display tab in the tab strip"
+        },
+        {
+          "target_id": "e016",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "text_field",
+          "box": [
+            587,
+            334,
+            1267,
+            386
+          ],
+          "prediction": [
+            887.0,
+            356.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.009124193481784743,
+          "latency_ms": 640.8451659990533,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the Username field in the form"
+        },
+        {
+          "target_id": "e064",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            2173,
+            1178,
+            2225,
+            1230
+          ],
+          "prediction": [
+            2438.0,
+            1205.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.05424697311056557,
+          "latency_ms": 672.7260420011589,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the second gear icon from the left in the top toolbar of the Photos window"
+        },
+        {
+          "target_id": "e059",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            121,
+            724,
+            215,
+            753
+          ],
+          "prediction": [
+            175.0,
+            735.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0035526862082694496,
+          "latency_ms": 8870.776125000702,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the Advanced tab in the Music window"
+        },
+        {
+          "target_id": "e003",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "menu_item",
+          "box": [
+            327,
+            67,
+            376,
+            88
+          ],
+          "prediction": [
+            355.0,
+            77.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0016049400328569695,
+          "latency_ms": 435.8034159995441,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the View menu in the Editor window"
+        },
+        {
+          "target_id": "e063",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "checkbox",
+          "box": [
+            129,
+            832,
+            244,
+            849
+          ],
+          "prediction": [
+            117.0,
+            840.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.031550035099882606,
+          "latency_ms": 438.19066699870746,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the 'Remember me' checkbox"
+        },
+        {
+          "target_id": "e051",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "text_field",
+          "box": [
+            642,
+            687,
+            882,
+            713
+          ],
+          "prediction": [
+            745.0,
+            700.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.00771707506829028,
+          "latency_ms": 481.93179199734004,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the search field in the top toolbar of the Music window"
+        },
+        {
+          "target_id": "e018",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            990,
+            644,
+            1053,
+            665
+          ],
+          "prediction": [
+            1026.0,
+            654.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002889230570829994,
+          "latency_ms": 8787.939707999612,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Cancel button in the Calendar window"
+        },
+        {
+          "target_id": "e007",
+          "width": 1366,
+          "height": 768,
+          "element_type": "icon_button",
+          "box": [
+            152,
+            56,
+            171,
+            75
+          ],
+          "prediction": [
+            168.0,
+            61.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0050448154053282495,
+          "latency_ms": 421.3181250015623,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the second gear icon from the left in the top toolbar of the Calendar window"
+        },
+        {
+          "target_id": "e015",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            211,
+            136,
+            466,
+            156
+          ],
+          "prediction": [
+            343.0,
+            145.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002941607594684352,
+          "latency_ms": 398.04629200079944,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Subject field in the Calendar window"
+        },
+        {
+          "target_id": "e009",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            130,
+            83,
+            196,
+            104
+          ],
+          "prediction": [
+            161.0,
+            93.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001315526908968772,
+          "latency_ms": 402.3955830016348,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Advanced tab in the tab strip"
+        },
+        {
+          "target_id": "e014",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "tab",
+          "box": [
+            191,
+            150,
+            267,
+            176
+          ],
+          "prediction": [
+            232.0,
+            162.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0019291593684562299,
+          "latency_ms": 8845.896833001461,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the Network tab in the tab strip"
+        },
+        {
+          "target_id": "e018",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "checkbox",
+          "box": [
+            124,
+            190,
+            210,
+            205
+          ],
+          "prediction": [
+            132.0,
+            197.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02135406016047701,
+          "latency_ms": 450.69574999797624,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the 'Dark mode' checkbox in the Calendar window"
+        },
+        {
+          "target_id": "e007",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            754,
+            115,
+            982,
+            139
+          ],
+          "prediction": [
+            872.0,
+            124.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0030502687868868375,
+          "latency_ms": 417.56912500204635,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the search field in the top toolbar"
+        },
+        {
+          "target_id": "e026",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "button",
+          "box": [
+            89,
+            988,
+            169,
+            1018
+          ],
+          "prediction": [
+            129.0,
+            1001.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001220107514754735,
+          "latency_ms": 404.16758300125366,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the Calendar button in the taskbar"
+        },
+        {
+          "target_id": "e061",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            388,
+            1759,
+            472,
+            1788
+          ],
+          "prediction": [
+            430.0,
+            1776.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0011348639806309235,
+          "latency_ms": 8957.592667000426,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Next button"
+        },
+        {
+          "target_id": "e041",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            574,
+            258,
+            668,
+            275
+          ],
+          "prediction": [
+            581.0,
+            265.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.01817058642455436,
+          "latency_ms": 476.6016670000681,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the 'Dark mode' checkbox in the Browser window"
+        },
+        {
+          "target_id": "e037",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "tab",
+          "box": [
+            903,
+            123,
+            980,
+            152
+          ],
+          "prediction": [
+            941.0,
+            136.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.000717751002655786,
+          "latency_ms": 431.97800000052666,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Display tab in the Browser window"
+        },
+        {
+          "target_id": "e084",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "text_field",
+          "box": [
+            671,
+            1397,
+            1011,
+            1424
+          ],
+          "prediction": [
+            843.0,
+            1411.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0009358328125700426,
+          "latency_ms": 439.77512499986915,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Password field in the form"
+        },
+        {
+          "target_id": "e008",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "checkbox",
+          "box": [
+            538,
+            341,
+            706,
+            371
+          ],
+          "prediction": [
+            541.0,
+            283.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.024749403440408744,
+          "latency_ms": 9129.562292000628,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the 'Auto save' checkbox in the form"
+        },
+        {
+          "target_id": "e010",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "button",
+          "box": [
+            3289,
+            1689,
+            3457,
+            1745
+          ],
+          "prediction": [
+            3372.0,
+            1713.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0009358328125700426,
+          "latency_ms": 603.4045000014885,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the Open button in the Browser window"
+        },
+        {
+          "target_id": "e011",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            16,
+            2084,
+            80,
+            2148
+          ],
+          "prediction": [
+            42.0,
+            2112.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0016367241091367864,
+          "latency_ms": 579.378500002349,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the magnifier icon in the taskbar"
+        },
+        {
+          "target_id": "e001",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "menu_item",
+          "box": [
+            518,
+            197,
+            600,
+            237
+          ],
+          "prediction": [
+            568.0,
+            212.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002336827960980845,
+          "latency_ms": 578.385166998487,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the File menu"
+        }
+      ],
+      "timings": [
+        {
+          "new_image": true,
+          "ms": 20021.517875000427
+        },
+        {
+          "new_image": false,
+          "ms": 16262.418250000337
+        },
+        {
+          "new_image": false,
+          "ms": 445.2571660003741
+        },
+        {
+          "new_image": false,
+          "ms": 468.79400000034366
+        },
+        {
+          "new_image": true,
+          "ms": 8711.328166002204
+        },
+        {
+          "new_image": false,
+          "ms": 451.5575000004901
+        },
+        {
+          "new_image": false,
+          "ms": 417.9519169993
+        },
+        {
+          "new_image": false,
+          "ms": 451.9586669994169
+        },
+        {
+          "new_image": true,
+          "ms": 8783.49929199976
+        },
+        {
+          "new_image": false,
+          "ms": 404.883916999097
+        },
+        {
+          "new_image": false,
+          "ms": 411.01258299750043
+        },
+        {
+          "new_image": false,
+          "ms": 430.5852090001281
+        },
+        {
+          "new_image": true,
+          "ms": 8921.170333000191
+        },
+        {
+          "new_image": false,
+          "ms": 439.10875000074157
+        },
+        {
+          "new_image": false,
+          "ms": 454.4509580009617
+        },
+        {
+          "new_image": false,
+          "ms": 447.795333002432
+        },
+        {
+          "new_image": true,
+          "ms": 9077.377458001138
+        },
+        {
+          "new_image": false,
+          "ms": 585.2255829995556
+        },
+        {
+          "new_image": false,
+          "ms": 600.4616249992978
+        },
+        {
+          "new_image": false,
+          "ms": 634.8146250020363
+        },
+        {
+          "new_image": true,
+          "ms": 8895.6047089996
+        },
+        {
+          "new_image": false,
+          "ms": 437.15175000033923
+        },
+        {
+          "new_image": false,
+          "ms": 470.4332500004966
+        },
+        {
+          "new_image": false,
+          "ms": 441.8917920011154
+        },
+        {
+          "new_image": true,
+          "ms": 8783.373375001247
+        },
+        {
+          "new_image": false,
+          "ms": 412.7169999992475
+        },
+        {
+          "new_image": false,
+          "ms": 432.69983299978776
+        },
+        {
+          "new_image": false,
+          "ms": 394.68899999701534
+        },
+        {
+          "new_image": true,
+          "ms": 8835.83633300077
+        },
+        {
+          "new_image": false,
+          "ms": 419.5062920007331
+        },
+        {
+          "new_image": false,
+          "ms": 423.15775000315625
+        },
+        {
+          "new_image": false,
+          "ms": 464.6709999979066
+        },
+        {
+          "new_image": true,
+          "ms": 8964.542875000916
+        },
+        {
+          "new_image": false,
+          "ms": 458.6341670001275
+        },
+        {
+          "new_image": false,
+          "ms": 444.96137500027544
+        },
+        {
+          "new_image": false,
+          "ms": 482.6684170002409
+        },
+        {
+          "new_image": true,
+          "ms": 9073.884417000954
+        },
+        {
+          "new_image": false,
+          "ms": 639.0280830019037
+        },
+        {
+          "new_image": false,
+          "ms": 640.8451659990533
+        },
+        {
+          "new_image": false,
+          "ms": 672.7260420011589
+        },
+        {
+          "new_image": true,
+          "ms": 8870.776125000702
+        },
+        {
+          "new_image": false,
+          "ms": 435.8034159995441
+        },
+        {
+          "new_image": false,
+          "ms": 438.19066699870746
+        },
+        {
+          "new_image": false,
+          "ms": 481.93179199734004
+        },
+        {
+          "new_image": true,
+          "ms": 8787.939707999612
+        },
+        {
+          "new_image": false,
+          "ms": 421.3181250015623
+        },
+        {
+          "new_image": false,
+          "ms": 398.04629200079944
+        },
+        {
+          "new_image": false,
+          "ms": 402.3955830016348
+        },
+        {
+          "new_image": true,
+          "ms": 8845.896833001461
+        },
+        {
+          "new_image": false,
+          "ms": 450.69574999797624
+        },
+        {
+          "new_image": false,
+          "ms": 417.56912500204635
+        },
+        {
+          "new_image": false,
+          "ms": 404.16758300125366
+        },
+        {
+          "new_image": true,
+          "ms": 8957.592667000426
+        },
+        {
+          "new_image": false,
+          "ms": 476.6016670000681
+        },
+        {
+          "new_image": false,
+          "ms": 431.97800000052666
+        },
+        {
+          "new_image": false,
+          "ms": 439.77512499986915
+        },
+        {
+          "new_image": true,
+          "ms": 9129.562292000628
+        },
+        {
+          "new_image": false,
+          "ms": 603.4045000014885
+        },
+        {
+          "new_image": false,
+          "ms": 579.378500002349
+        },
+        {
+          "new_image": false,
+          "ms": 578.385166998487
+        }
+      ]
+    },
+    {
+      "profile": "iq4xs-b12202",
+      "seed": "20261111",
+      "timeout_seconds": 20,
+      "summary": {
+        "overall": {
+          "count": 60,
+          "hits": 53,
+          "answered": 60,
+          "abstains": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "accuracy": 0.8833333333333333,
+          "abstain_rate": 0.0,
+          "distance_median": 0.002995938190785595,
+          "distance_p90": 0.02145556413719597,
+          "latency_ms_median": 466.4063745003659,
+          "latency_ms_p90": 8898.506287797863
+        },
+        "by_size": {
+          "1080x1920": {
+            "count": 12,
+            "hits": 9,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.75,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0023502498297670307,
+            "distance_p90": 0.020407253004255305,
+            "latency_ms_median": 461.06904199950804,
+            "latency_ms_p90": 8928.90432919885
+          },
+          "1280x1024": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0027702261057947594,
+            "distance_p90": 0.020836447236825754,
+            "latency_ms_median": 430.88252100096724,
+            "latency_ms_p90": 8772.475287197813
+          },
+          "1366x768": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.002915419082757173,
+            "distance_p90": 0.023612758148461734,
+            "latency_ms_median": 426.51137550092244,
+            "latency_ms_p90": 8697.697091699229
+          },
+          "1920x1080": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.003943587817104607,
+            "distance_p90": 0.018194385697357197,
+            "latency_ms_median": 471.7581875011092,
+            "latency_ms_p90": 8891.87063779791
+          },
+          "3840x2160": {
+            "count": 12,
+            "hits": 10,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0026217489926039002,
+            "distance_p90": 0.024379964590010097,
+            "latency_ms_median": 649.5753960025468,
+            "latency_ms_p90": 9066.279366599701
+          }
+        },
+        "by_element_type": {
+          "button": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0011774857476928293,
+            "distance_p90": 0.003213703350132595,
+            "latency_ms_median": 449.67654200081597,
+            "latency_ms_p90": 8703.859729202304
+          },
+          "checkbox": {
+            "count": 11,
+            "hits": 7,
+            "answered": 11,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.6363636363636364,
+            "abstain_rate": 0.0,
+            "distance_median": 0.02105501493642225,
+            "distance_p90": 0.024749403440408744,
+            "latency_ms_median": 465.62812499905704,
+            "latency_ms_p90": 9018.809915996826
+          },
+          "icon_button": {
+            "count": 9,
+            "hits": 6,
+            "answered": 9,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0027612432393467464,
+            "distance_p90": 0.02394318749520741,
+            "latency_ms_median": 650.1984170026844,
+            "latency_ms_p90": 8860.536866402254
+          },
+          "menu_item": {
+            "count": 7,
+            "hits": 7,
+            "answered": 7,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0018299131842213197,
+            "distance_p90": 0.003296112599012471,
+            "latency_ms_median": 444.1767919997801,
+            "latency_ms_p90": 8969.4713915982
+          },
+          "tab": {
+            "count": 9,
+            "hits": 9,
+            "answered": 9,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.0019291593684562299,
+            "distance_p90": 0.0037289210306241088,
+            "latency_ms_median": 467.12933300295845,
+            "latency_ms_p90": 8764.545499999076
+          },
+          "text_field": {
+            "count": 12,
+            "hits": 12,
+            "answered": 12,
+            "abstains": 0,
+            "timeouts": 0,
+            "errors": 0,
+            "accuracy": 1.0,
+            "abstain_rate": 0.0,
+            "distance_median": 0.006243101337686588,
+            "distance_p90": 0.016001578522114784,
+            "latency_ms_median": 453.3775625004637,
+            "latency_ms_p90": 644.2577375019027
+          }
+        }
+      },
+      "cases": [
+        {
+          "target_id": "e005",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "text_field",
+          "box": [
+            434,
+            82,
+            596,
+            108
+          ],
+          "prediction": [
+            501.0,
+            95.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.006355238291533172,
+          "latency_ms": 9382.187458999397,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the search field in the Terminal window"
+        },
+        {
+          "target_id": "e096",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            823,
+            651,
+            900,
+            680
+          ],
+          "prediction": [
+            866.0,
+            660.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0032258895419140436,
+          "latency_ms": 467.12933300295845,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the General tab in the Files window"
+        },
+        {
+          "target_id": "e130",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "button",
+          "box": [
+            94,
+            1042,
+            176,
+            1074
+          ],
+          "prediction": [
+            136.0,
+            1059.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0006419760131427879,
+          "latency_ms": 442.8431250016729,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the Terminal button in the taskbar"
+        },
+        {
+          "target_id": "e033",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "icon_button",
+          "box": [
+            855,
+            92,
+            881,
+            118
+          ],
+          "prediction": [
+            904.0,
+            103.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.016367241091367866,
+          "latency_ms": 476.38704199925996,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0000.png",
+          "description": "the first plus button from the left in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e009",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            18,
+            90,
+            70,
+            111
+          ],
+          "prediction": [
+            42.0,
+            101.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001315526908968772,
+          "latency_ms": 8702.48512499893,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Files tab in the Calendar window"
+        },
+        {
+          "target_id": "e117",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            1033,
+            485,
+            1288,
+            505
+          ],
+          "prediction": [
+            1081.0,
+            492.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.05076698783068136,
+          "latency_ms": 460.0907919993915,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Username field in the form of the Files window"
+        },
+        {
+          "target_id": "e080",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            297,
+            690,
+            360,
+            711
+          ],
+          "prediction": [
+            329.0,
+            700.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0004512220072100849,
+          "latency_ms": 420.2512919982837,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the Save button in the Notes window"
+        },
+        {
+          "target_id": "e123",
+          "width": 1366,
+          "height": 768,
+          "element_type": "checkbox",
+          "box": [
+            958,
+            639,
+            1045,
+            652
+          ],
+          "prediction": [
+            964.0,
+            646.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02393178757032648,
+          "latency_ms": 453.48495799771626,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0001.png",
+          "description": "the 'Remember me' checkbox in the form of the Files window"
+        },
+        {
+          "target_id": "e012",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "icon_button",
+          "box": [
+            199,
+            137,
+            223,
+            161
+          ],
+          "prediction": [
+            211.0,
+            146.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018301612721321023,
+          "latency_ms": 8776.290457997675,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the second trash can icon from the left in the top toolbar of the Settings window"
+        },
+        {
+          "target_id": "e002",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "menu_item",
+          "box": [
+            123,
+            112,
+            163,
+            130
+          ],
+          "prediction": [
+            142.0,
+            121.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0006100537573773675,
+          "latency_ms": 418.467542000144,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the Edit menu"
+        },
+        {
+          "target_id": "e021",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            189,
+            236,
+            511,
+            260
+          ],
+          "prediction": [
+            360.0,
+            249.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.006130964383840003,
+          "latency_ms": 422.52000000007683,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the Server field in the Settings window"
+        },
+        {
+          "target_id": "e020",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "checkbox",
+          "box": [
+            94,
+            212,
+            187,
+            227
+          ],
+          "prediction": [
+            104.0,
+            216.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02236909992766658,
+          "latency_ms": 424.8597920013708,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0002.png",
+          "description": "the 'Enable sync' checkbox in the Settings window"
+        },
+        {
+          "target_id": "e032",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "icon_button",
+          "box": [
+            223,
+            702,
+            249,
+            728
+          ],
+          "prediction": [
+            206.0,
+            716.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.013625931427008737,
+          "latency_ms": 8936.5289999987,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the first gear icon from the left in the top toolbar of the Mail window"
+        },
+        {
+          "target_id": "e061",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "text_field",
+          "box": [
+            267,
+            1427,
+            607,
+            1454
+          ],
+          "prediction": [
+            433.0,
+            1442.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0019392564201873145,
+          "latency_ms": 446.66433300153585,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the Server field in the Terminal window"
+        },
+        {
+          "target_id": "e018",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            32,
+            443,
+            120,
+            460
+          ],
+          "prediction": [
+            37.0,
+            476.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.020907385699523936,
+          "latency_ms": 465.62812499905704,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the 'Auto save' checkbox in the Music window"
+        },
+        {
+          "target_id": "e022",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            867,
+            540,
+            951,
+            569
+          ],
+          "prediction": [
+            897.0,
+            553.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.005489739552663958,
+          "latency_ms": 435.68674999914947,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0003.png",
+          "description": "the Next button in the button bar"
+        },
+        {
+          "target_id": "e007",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "menu_item",
+          "box": [
+            966,
+            248,
+            1063,
+            288
+          ],
+          "prediction": [
+            1018.0,
+            261.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0017763431041347248,
+          "latency_ms": 9082.256165998842,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Help menu in the menu bar"
+        },
+        {
+          "target_id": "e027",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "button",
+          "box": [
+            188,
+            2084,
+            360,
+            2148
+          ],
+          "prediction": [
+            273.0,
+            2112.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0009358328125700426,
+          "latency_ms": 591.0518750024494,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Calendar button in the taskbar"
+        },
+        {
+          "target_id": "e022",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "text_field",
+          "box": [
+            564,
+            783,
+            1244,
+            835
+          ],
+          "prediction": [
+            914.0,
+            801.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0029066700242269556,
+          "latency_ms": 602.0059999973455,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the Server field in the form"
+        },
+        {
+          "target_id": "e012",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            528,
+            302,
+            580,
+            354
+          ],
+          "prediction": [
+            557.0,
+            326.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0008183620545683932,
+          "latency_ms": 650.1984170026844,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0004.png",
+          "description": "the third gear icon from the left in the top toolbar of the Calendar window"
+        },
+        {
+          "target_id": "e006",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "menu_item",
+          "box": [
+            304,
+            47,
+            375,
+            68
+          ],
+          "prediction": [
+            348.0,
+            55.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.004021968194421771,
+          "latency_ms": 8894.28154199777,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Window menu in the Music window"
+        },
+        {
+          "target_id": "e065",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "button",
+          "box": [
+            1695,
+            935,
+            1779,
+            964
+          ],
+          "prediction": [
+            1730.0,
+            951.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003249755881166217,
+          "latency_ms": 434.64975000097184,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Search button"
+        },
+        {
+          "target_id": "e044",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "checkbox",
+          "box": [
+            670,
+            220,
+            775,
+            237
+          ],
+          "prediction": [
+            682.0,
+            227.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.018397401764689344,
+          "latency_ms": 481.2137500011886,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the 'Start at login' checkbox in the Settings window"
+        },
+        {
+          "target_id": "e061",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            1371,
+            124,
+            1446,
+            153
+          ],
+          "prediction": [
+            1417.0,
+            138.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003865207439787443,
+          "latency_ms": 436.0779160015227,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0005.png",
+          "description": "the Privacy tab in the Contacts window"
+        },
+        {
+          "target_id": "e066",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            122,
+            739,
+            172,
+            764
+          ],
+          "prediction": [
+            148.0,
+            751.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0007134446365883934,
+          "latency_ms": 8709.332500002347,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Photos button in the taskbar"
+        },
+        {
+          "target_id": "e038",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            784,
+            226,
+            1039,
+            246
+          ],
+          "prediction": [
+            889.0,
+            234.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.014414406905468125,
+          "latency_ms": 419.71983300027205,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Server field in the Photos window"
+        },
+        {
+          "target_id": "e015",
+          "width": 1366,
+          "height": 768,
+          "element_type": "checkbox",
+          "box": [
+            89,
+            228,
+            164,
+            241
+          ],
+          "prediction": [
+            94.0,
+            234.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02074149335167901,
+          "latency_ms": 428.870542000368,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the 'Start at login' checkbox in the form of the Editor window"
+        },
+        {
+          "target_id": "e008",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            83,
+            126,
+            137,
+            147
+          ],
+          "prediction": [
+            111.0,
+            137.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0007134446365883934,
+          "latency_ms": 397.41712500108406,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0006.png",
+          "description": "the Privacy tab in the Editor window"
+        },
+        {
+          "target_id": "e045",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "icon_button",
+          "box": [
+            53,
+            588,
+            77,
+            612
+          ],
+          "prediction": [
+            61.0,
+            602.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002728243342849915,
+          "latency_ms": 8841.538833003142,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the first plus button from the left in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e058",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "button",
+          "box": [
+            523,
+            881,
+            603,
+            907
+          ],
+          "prediction": [
+            561.0,
+            894.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001220107514754735,
+          "latency_ms": 416.7170420005277,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the Next button in the button bar"
+        },
+        {
+          "target_id": "e043",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "menu_item",
+          "box": [
+            176,
+            563,
+            227,
+            581
+          ],
+          "prediction": [
+            206.0,
+            571.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0028122088687396038,
+          "latency_ms": 437.12820899963845,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the Insert menu in the Editor window"
+        },
+        {
+          "target_id": "e044",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            419,
+            588,
+            610,
+            612
+          ],
+          "prediction": [
+            488.0,
+            599.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.016177930923964412,
+          "latency_ms": 465.6834159977734,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0007.png",
+          "description": "the search field in the top toolbar of the Editor window"
+        },
+        {
+          "target_id": "e124",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            565,
+            1533,
+            670,
+            1550
+          ],
+          "prediction": [
+            573.0,
+            1551.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.020655771513110963,
+          "latency_ms": 8976.435958000366,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the 'Start at login' checkbox in the Contacts window"
+        },
+        {
+          "target_id": "e002",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "menu_item",
+          "box": [
+            80,
+            89,
+            124,
+            110
+          ],
+          "prediction": [
+            98.0,
+            100.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018299131842213197,
+          "latency_ms": 444.1767919997801,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the Edit menu in the menu bar of the Terminal window"
+        },
+        {
+          "target_id": "e064",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            330,
+            1197,
+            414,
+            1226
+          ],
+          "prediction": [
+            368.0,
+            1212.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0018299131842213197,
+          "latency_ms": 456.50995899995905,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the Next button in the Calendar window"
+        },
+        {
+          "target_id": "e072",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "icon_button",
+          "box": [
+            590,
+            789,
+            616,
+            815
+          ],
+          "prediction": [
+            597.0,
+            803.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0027612432393467464,
+          "latency_ms": 485.65229199812165,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0008.png",
+          "description": "the plus button in the top toolbar of the Mail window"
+        },
+        {
+          "target_id": "e015",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "checkbox",
+          "box": [
+            387,
+            284,
+            590,
+            314
+          ],
+          "prediction": [
+            396.0,
+            292.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02105501493642225,
+          "latency_ms": 9071.553750000021,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the 'Start at login' checkbox in the Music window"
+        },
+        {
+          "target_id": "e073",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "tab",
+          "box": [
+            2716,
+            1252,
+            2866,
+            1308
+          ],
+          "prediction": [
+            2807.0,
+            1277.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.003694849428333275,
+          "latency_ms": 653.0705000004673,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the Display tab in the tab strip"
+        },
+        {
+          "target_id": "e016",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "text_field",
+          "box": [
+            587,
+            334,
+            1267,
+            386
+          ],
+          "prediction": [
+            887.0,
+            356.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.009124193481784743,
+          "latency_ms": 648.9523750024091,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the Username field in the form"
+        },
+        {
+          "target_id": "e064",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            2173,
+            1178,
+            2225,
+            1230
+          ],
+          "prediction": [
+            2438.0,
+            1205.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.05424697311056557,
+          "latency_ms": 693.5642089993053,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0009.png",
+          "description": "the second gear icon from the left in the top toolbar of the Photos window"
+        },
+        {
+          "target_id": "e059",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "tab",
+          "box": [
+            121,
+            724,
+            215,
+            753
+          ],
+          "prediction": [
+            175.0,
+            735.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0035526862082694496,
+          "latency_ms": 8870.172499999171,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the Advanced tab in the Music window"
+        },
+        {
+          "target_id": "e003",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "menu_item",
+          "box": [
+            327,
+            67,
+            376,
+            88
+          ],
+          "prediction": [
+            355.0,
+            77.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0016049400328569695,
+          "latency_ms": 436.8124169996008,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the View menu in the Editor window"
+        },
+        {
+          "target_id": "e063",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "checkbox",
+          "box": [
+            129,
+            832,
+            244,
+            849
+          ],
+          "prediction": [
+            117.0,
+            840.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.031550035099882606,
+          "latency_ms": 432.55895800029975,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the 'Remember me' checkbox"
+        },
+        {
+          "target_id": "e051",
+          "width": 1920,
+          "height": 1080,
+          "element_type": "text_field",
+          "box": [
+            642,
+            687,
+            882,
+            713
+          ],
+          "prediction": [
+            745.0,
+            700.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.00771707506829028,
+          "latency_ms": 483.2488749998447,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0010.png",
+          "description": "the search field in the top toolbar of the Music window"
+        },
+        {
+          "target_id": "e018",
+          "width": 1366,
+          "height": 768,
+          "element_type": "button",
+          "box": [
+            990,
+            644,
+            1053,
+            665
+          ],
+          "prediction": [
+            1026.0,
+            654.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002889230570829994,
+          "latency_ms": 8654.60479200192,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Cancel button in the Calendar window"
+        },
+        {
+          "target_id": "e007",
+          "width": 1366,
+          "height": 768,
+          "element_type": "icon_button",
+          "box": [
+            152,
+            56,
+            171,
+            75
+          ],
+          "prediction": [
+            168.0,
+            61.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0050448154053282495,
+          "latency_ms": 424.1522090014769,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the second gear icon from the left in the top toolbar of the Calendar window"
+        },
+        {
+          "target_id": "e015",
+          "width": 1366,
+          "height": 768,
+          "element_type": "text_field",
+          "box": [
+            211,
+            136,
+            466,
+            156
+          ],
+          "prediction": [
+            343.0,
+            145.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002941607594684352,
+          "latency_ms": 394.493791001878,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Subject field in the Calendar window"
+        },
+        {
+          "target_id": "e009",
+          "width": 1366,
+          "height": 768,
+          "element_type": "tab",
+          "box": [
+            130,
+            83,
+            196,
+            104
+          ],
+          "prediction": [
+            161.0,
+            93.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001315526908968772,
+          "latency_ms": 394.04820799973095,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0011.png",
+          "description": "the Advanced tab in the tab strip"
+        },
+        {
+          "target_id": "e014",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "tab",
+          "box": [
+            191,
+            150,
+            267,
+            176
+          ],
+          "prediction": [
+            232.0,
+            162.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0019291593684562299,
+          "latency_ms": 8738.138749999052,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the Network tab in the tab strip"
+        },
+        {
+          "target_id": "e018",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "checkbox",
+          "box": [
+            124,
+            190,
+            210,
+            205
+          ],
+          "prediction": [
+            132.0,
+            197.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.02135406016047701,
+          "latency_ms": 436.9052500005637,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the 'Dark mode' checkbox in the Calendar window"
+        },
+        {
+          "target_id": "e007",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "text_field",
+          "box": [
+            754,
+            115,
+            982,
+            139
+          ],
+          "prediction": [
+            872.0,
+            124.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0030502687868868375,
+          "latency_ms": 403.72641700014356,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the search field in the top toolbar"
+        },
+        {
+          "target_id": "e026",
+          "width": 1280,
+          "height": 1024,
+          "element_type": "button",
+          "box": [
+            89,
+            988,
+            169,
+            1018
+          ],
+          "prediction": [
+            129.0,
+            1001.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.001220107514754735,
+          "latency_ms": 412.8536249991157,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0012.png",
+          "description": "the Calendar button in the taskbar"
+        },
+        {
+          "target_id": "e061",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "button",
+          "box": [
+            388,
+            1759,
+            472,
+            1788
+          ],
+          "prediction": [
+            430.0,
+            1776.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0011348639806309235,
+          "latency_ms": 8860.282292000193,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Next button"
+        },
+        {
+          "target_id": "e041",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "checkbox",
+          "box": [
+            574,
+            258,
+            668,
+            275
+          ],
+          "prediction": [
+            581.0,
+            265.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.01817058642455436,
+          "latency_ms": 486.11658300069394,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the 'Dark mode' checkbox in the Browser window"
+        },
+        {
+          "target_id": "e037",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "tab",
+          "box": [
+            903,
+            123,
+            980,
+            152
+          ],
+          "prediction": [
+            941.0,
+            136.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.000717751002655786,
+          "latency_ms": 425.4619579987775,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Display tab in the Browser window"
+        },
+        {
+          "target_id": "e084",
+          "width": 1080,
+          "height": 1920,
+          "element_type": "text_field",
+          "box": [
+            671,
+            1397,
+            1011,
+            1424
+          ],
+          "prediction": [
+            843.0,
+            1411.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0009358328125700426,
+          "latency_ms": 439.24566699934076,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0013.png",
+          "description": "the Password field in the form"
+        },
+        {
+          "target_id": "e008",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "checkbox",
+          "box": [
+            538,
+            341,
+            706,
+            371
+          ],
+          "prediction": [
+            541.0,
+            283.0
+          ],
+          "hit": false,
+          "abstained": false,
+          "norm_distance": 0.024749403440408744,
+          "latency_ms": 9018.809915996826,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the 'Auto save' checkbox in the form"
+        },
+        {
+          "target_id": "e010",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "button",
+          "box": [
+            3289,
+            1689,
+            3457,
+            1745
+          ],
+          "prediction": [
+            3372.0,
+            1713.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0009358328125700426,
+          "latency_ms": 583.5356250026962,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the Open button in the Browser window"
+        },
+        {
+          "target_id": "e011",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "icon_button",
+          "box": [
+            16,
+            2084,
+            80,
+            2148
+          ],
+          "prediction": [
+            42.0,
+            2112.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.0016367241091367864,
+          "latency_ms": 580.6875000016589,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the magnifier icon in the taskbar"
+        },
+        {
+          "target_id": "e001",
+          "width": 3840,
+          "height": 2160,
+          "element_type": "menu_item",
+          "box": [
+            518,
+            197,
+            600,
+            237
+          ],
+          "prediction": [
+            568.0,
+            212.0
+          ],
+          "hit": true,
+          "abstained": false,
+          "norm_distance": 0.002336827960980845,
+          "latency_ms": 576.7943339997146,
+          "status": "ok",
+          "error": null,
+          "image": "images/screen_0014.png",
+          "description": "the File menu"
+        }
+      ],
+      "timings": [
+        {
+          "new_image": true,
+          "ms": 9382.187458999397
+        },
+        {
+          "new_image": false,
+          "ms": 467.12933300295845
+        },
+        {
+          "new_image": false,
+          "ms": 442.8431250016729
+        },
+        {
+          "new_image": false,
+          "ms": 476.38704199925996
+        },
+        {
+          "new_image": true,
+          "ms": 8702.48512499893
+        },
+        {
+          "new_image": false,
+          "ms": 460.0907919993915
+        },
+        {
+          "new_image": false,
+          "ms": 420.2512919982837
+        },
+        {
+          "new_image": false,
+          "ms": 453.48495799771626
+        },
+        {
+          "new_image": true,
+          "ms": 8776.290457997675
+        },
+        {
+          "new_image": false,
+          "ms": 418.467542000144
+        },
+        {
+          "new_image": false,
+          "ms": 422.52000000007683
+        },
+        {
+          "new_image": false,
+          "ms": 424.8597920013708
+        },
+        {
+          "new_image": true,
+          "ms": 8936.5289999987
+        },
+        {
+          "new_image": false,
+          "ms": 446.66433300153585
+        },
+        {
+          "new_image": false,
+          "ms": 465.62812499905704
+        },
+        {
+          "new_image": false,
+          "ms": 435.68674999914947
+        },
+        {
+          "new_image": true,
+          "ms": 9082.256165998842
+        },
+        {
+          "new_image": false,
+          "ms": 591.0518750024494
+        },
+        {
+          "new_image": false,
+          "ms": 602.0059999973455
+        },
+        {
+          "new_image": false,
+          "ms": 650.1984170026844
+        },
+        {
+          "new_image": true,
+          "ms": 8894.28154199777
+        },
+        {
+          "new_image": false,
+          "ms": 434.64975000097184
+        },
+        {
+          "new_image": false,
+          "ms": 481.2137500011886
+        },
+        {
+          "new_image": false,
+          "ms": 436.0779160015227
+        },
+        {
+          "new_image": true,
+          "ms": 8709.332500002347
+        },
+        {
+          "new_image": false,
+          "ms": 419.71983300027205
+        },
+        {
+          "new_image": false,
+          "ms": 428.870542000368
+        },
+        {
+          "new_image": false,
+          "ms": 397.41712500108406
+        },
+        {
+          "new_image": true,
+          "ms": 8841.538833003142
+        },
+        {
+          "new_image": false,
+          "ms": 416.7170420005277
+        },
+        {
+          "new_image": false,
+          "ms": 437.12820899963845
+        },
+        {
+          "new_image": false,
+          "ms": 465.6834159977734
+        },
+        {
+          "new_image": true,
+          "ms": 8976.435958000366
+        },
+        {
+          "new_image": false,
+          "ms": 444.1767919997801
+        },
+        {
+          "new_image": false,
+          "ms": 456.50995899995905
+        },
+        {
+          "new_image": false,
+          "ms": 485.65229199812165
+        },
+        {
+          "new_image": true,
+          "ms": 9071.553750000021
+        },
+        {
+          "new_image": false,
+          "ms": 653.0705000004673
+        },
+        {
+          "new_image": false,
+          "ms": 648.9523750024091
+        },
+        {
+          "new_image": false,
+          "ms": 693.5642089993053
+        },
+        {
+          "new_image": true,
+          "ms": 8870.172499999171
+        },
+        {
+          "new_image": false,
+          "ms": 436.8124169996008
+        },
+        {
+          "new_image": false,
+          "ms": 432.55895800029975
+        },
+        {
+          "new_image": false,
+          "ms": 483.2488749998447
+        },
+        {
+          "new_image": true,
+          "ms": 8654.60479200192
+        },
+        {
+          "new_image": false,
+          "ms": 424.1522090014769
+        },
+        {
+          "new_image": false,
+          "ms": 394.493791001878
+        },
+        {
+          "new_image": false,
+          "ms": 394.04820799973095
+        },
+        {
+          "new_image": true,
+          "ms": 8738.138749999052
+        },
+        {
+          "new_image": false,
+          "ms": 436.9052500005637
+        },
+        {
+          "new_image": false,
+          "ms": 403.72641700014356
+        },
+        {
+          "new_image": false,
+          "ms": 412.8536249991157
+        },
+        {
+          "new_image": true,
+          "ms": 8860.282292000193
+        },
+        {
+          "new_image": false,
+          "ms": 486.11658300069394
+        },
+        {
+          "new_image": false,
+          "ms": 425.4619579987775
+        },
+        {
+          "new_image": false,
+          "ms": 439.24566699934076
+        },
+        {
+          "new_image": true,
+          "ms": 9018.809915996826
+        },
+        {
+          "new_image": false,
+          "ms": 583.5356250026962
+        },
+        {
+          "new_image": false,
+          "ms": 580.6875000016589
+        },
+        {
+          "new_image": false,
+          "ms": 576.7943339997146
+        }
+      ]
+    }
+  ]
+}

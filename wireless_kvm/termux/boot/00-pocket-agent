@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+set -eu
+termux-wake-lock || exit 1
+# Only start the Termux services supervisor; no connect, Resume or replay.
+exec "$PREFIX/bin/sh" "$PREFIX/etc/profile.d/start-services.sh"

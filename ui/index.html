@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="kvm-token" content="{{TOKEN}}">
+  <meta name="kvm-version" content="{{VERSION}}">
+  <title>LocalKVM Agent</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+  <link rel="stylesheet" href="app.css">
+  <script src="hid.js" defer></script>
+  <script src="frame.js" defer></script>
+  <script src="calibrate.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M10 7.6v6.6l1.7-1.6 1.3 2.8 1.4-.6-1.3-2.8h2.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-end" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6.5 13.5h.01M17.5 13.5h.01M9 14.5h6"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h11v2M10.5 5v14M8 19h5"/><path d="M18 11v8M16.5 11h3M16.5 19h3"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8.5 9H6.5v2M15.5 9h2v2M8.5 15H6.5v-2M15.5 15h2v-2"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M9.5 12.5h.01M14.5 12.5h.01M9.5 16h5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- Home: choose the screen source and the control link, then connect -->
+  <main class="home" id="home" aria-labelledby="appName">
+    <header class="appbar">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <h1 id="appName">LocalKVM Agent</h1>
+      </div>
+      <div class="appbar-end">
+        <span class="chip" id="helperChip" data-state="waiting"><span class="dot" aria-hidden="true"></span><span id="helperText">Starting helper</span></span>
+        <a class="btn small" id="homeConsole" href="/agent" target="lkvm-agent-console" rel="noopener" title="Open the agent console (for AI agents) in a new window"><svg aria-hidden="true"><use href="#i-agent"/></svg>Agent console</a>
+        <button class="icon-btn" id="homeSettings" type="button" aria-label="Settings" title="Settings"><svg aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </div>
+    </header>
+
+    <div class="home-body">
+      <section class="card" aria-labelledby="screenTitle">
+        <header class="card-head">
+          <h2 id="screenTitle">Screen</h2>
+          <p>The capture card receiving the other PC's HDMI output.</p>
+        </header>
+        <div class="preview" id="previewBox" data-state="empty">
+          <video id="preview" muted playsinline autoplay></video>
+          <div class="preview-msg" id="previewMsg">
+            <p id="previewText">Looking for a capture card</p>
+            <button class="btn small" id="previewRetry" type="button" hidden><svg aria-hidden="true"><use href="#i-refresh"/></svg>Try again</button>
+          </div>
+        </div>
+        <div class="fields two">
+          <label class="field"><span>Capture device</span><select id="videoDevice"></select></label>
+          <label class="field"><span>Format</span><select id="videoFormat"></select></label>
+        </div>
+        <p class="readout" id="videoReadout" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="controlTitle">
+        <header class="card-head">
+          <h2 id="controlTitle">Keyboard and mouse</h2>
+          <p>The ESP32 plugged into the other PC, which types and clicks for you.</p>
+        </header>
+        <div class="segmented" role="radiogroup" aria-label="How this PC reaches the ESP32">
+          <button type="button" role="radio" data-transport="udp" aria-checked="true">Wi-Fi</button>
+          <button type="button" role="radio" data-transport="serial" aria-checked="false">USB serial</button>
+        </div>
+        <div class="fields addr" id="udpFields">
+          <label class="field"><span>ESP32 address</span><input id="udpHost" placeholder="192.168.1.50" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span>UDP port</span><input id="udpPort" inputmode="numeric" placeholder="4210" autocomplete="off"></label>
+        </div>
+        <div class="fields addr" id="serialFields" hidden>
+          <label class="field"><span>COM port</span><select id="serialPort"></select></label>
+          <label class="field"><span>Baud rate</span><select id="serialBaud"></select></label>
+        </div>
+        <div class="suggest" id="fwSuggest" hidden>
+          <p id="fwSuggestText"></p>
+          <button class="btn small" id="fwUse" type="button">Use these</button>
+        </div>
+        <label class="field"><span>Firmware protocol</span>
+          <select id="protocol">
+            <option value="pockethid">Pocket HID ESP32 firmware</option>
+            <option value="ch9329">CH9329 compatible</option>
+          </select>
+        </label>
+        <div class="linkline">
+          <button class="btn" id="testLink" type="button">Test link</button>
+          <span class="state" id="homeLink" data-state="off"><span class="dot" aria-hidden="true"></span><span id="homeLinkText">Not set up</span></span>
+        </div>
+        <div class="note" id="homeNote" hidden>
+          <p id="homeNoteText"></p>
+          <button class="link-btn" id="homeNoteMore" type="button">See the command map</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="home-foot">
+      <p id="homeHint">Video works on its own. Keyboard and mouse join as soon as the ESP32 answers.</p>
+      <button class="btn-primary" id="connectBtn" type="button">Connect</button>
+    </footer>
+  </main>
+
+  <!-- Session: the other PC's screen -->
+  <section class="session" id="session" aria-label="Remote session" hidden>
+    <div class="toolbar-handle" id="toolbarHandle" aria-hidden="true"></div>
+    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Session controls">
+      <button class="tb" id="endBtn" type="button" title="End session"><svg aria-hidden="true"><use href="#i-end"/></svg><span>End</span></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button class="tb" id="cadBtn" type="button" title="Send Ctrl+Alt+Del"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Ctrl+Alt+Del</span></button>
+      <div class="menu-wrap">
+        <button class="tb" id="keysBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="Send a shortcut"><svg aria-hidden="true"><use href="#i-keyboard"/></svg><span>Keys</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="menu" id="keysMenu" role="menu" hidden></div>
+      </div>
+      <button class="tb" id="typeBtn" type="button" title="Type text on the other PC"><svg aria-hidden="true"><use href="#i-type"/></svg><span>Type text</span></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="menu-wrap">
+        <button class="tb" id="viewBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="View options"><svg aria-hidden="true"><use href="#i-view"/></svg><span>View</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="menu" id="viewMenu" role="menu" hidden>
+          <p class="menu-label">Size</p>
+          <button role="menuitemradio" data-pref="scale" data-value="fit" type="button">Fit to window</button>
+          <button role="menuitemradio" data-pref="scale" data-value="native" type="button">Original size</button>
+          <button role="menuitemradio" data-pref="scale" data-value="stretch" type="button">Stretch</button>
+          <hr>
+          <p class="menu-label">Mouse</p>
+          <button role="menuitemradio" data-pref="mouse" data-value="abs" type="button">Follow my pointer</button>
+          <button role="menuitemradio" data-pref="mouse" data-value="rel" type="button">Captured (games, BIOS)</button>
+          <hr>
+          <p class="menu-label">Pointer on this PC</p>
+          <button role="menuitemradio" data-pref="cursor" data-value="dot" type="button">Small dot</button>
+          <button role="menuitemradio" data-pref="cursor" data-value="arrow" type="button">Arrow</button>
+          <button role="menuitemradio" data-pref="cursor" data-value="none" type="button">Hidden</button>
+          <hr>
+          <button role="menuitemcheckbox" data-pref="sharp" type="button">Sharp pixels</button>
+        </div>
+      </div>
+      <button class="tb" id="fullBtn" type="button" title="Full screen: also captures the Windows key and Alt+Tab"><svg aria-hidden="true"><use href="#i-full"/></svg><span>Full screen</span></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button class="tb icon-only" id="shotBtn" type="button" title="Save a screenshot and copy it"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>Screenshot</span></button>
+      <button class="tb icon-only" id="recBtn" type="button" aria-pressed="false" title="Record the screen"><svg aria-hidden="true"><use href="#i-rec"/></svg><span>Record</span></button>
+      <button class="tb icon-only" id="soundBtn" type="button" aria-pressed="false" title="Play the other PC's sound"><svg aria-hidden="true"><use href="#i-mute"/></svg><span>Sound</span></button>
+      <button class="tb icon-only" id="statsBtn" type="button" aria-pressed="false" title="Show link and video details"><svg aria-hidden="true"><use href="#i-pulse"/></svg><span>Details</span></button>
+      <button class="tb icon-only" id="settingsBtn" type="button" title="Settings"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></button>
+      <span class="tb-flex" aria-hidden="true"></span>
+      <span class="state tb-state tb-agent" id="tbAgent" data-state="agent-off"><span class="dot" aria-hidden="true"></span><span id="tbAgentText">Agent: off</span></span>
+      <button class="tb tb-keep" id="agentPauseBtn" type="button" aria-pressed="false" title="Stop the AI agent from acting until you resume it" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause agent</span></button>
+      <a class="tb icon-only" id="agentConsoleBtn" href="/agent" target="lkvm-agent-console" rel="noopener" title="Open the agent console (for AI agents) in a new window"><svg aria-hidden="true"><use href="#i-agent"/></svg><span>Agent console</span></a>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <span class="state tb-state" id="tbLink" data-state="off"><span class="dot" aria-hidden="true"></span><span id="tbLinkText">Not set up</span></span>
+      <button class="tb tb-stop" id="stopBtn" type="button" title="Emergency stop: the ESP32 releases every key and button and locks its output (Ctrl+Shift+Pause)"><svg aria-hidden="true"><use href="#i-stop"/></svg><span>Stop</span></button>
+    </div>
+
+    <div class="stage" id="stage" tabindex="0" aria-label="Other PC's screen. Click to control it." data-scale="fit" data-cursor="dot">
+      <video id="screen" muted playsinline autoplay></video>
+      <div class="tally" id="tally" aria-hidden="true"></div>
+      <div class="stage-msg" id="stageMsg" hidden>
+        <p id="stageMsgText"></p>
+        <button class="btn small" id="stageRetry" type="button" hidden>Try again</button>
+      </div>
+      <div class="details" id="details" hidden></div>
+      <div class="rec-badge" id="recBadge" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span></div>
+    </div>
+
+    <footer class="statusbar" id="statusbar">
+      <span class="sb-input" id="sbInput" data-live="false">Click the screen to control the other PC</span>
+      <span class="sb-flex" aria-hidden="true"></span>
+      <span class="sb-item sb-agent" id="sbAgent" role="status"></span>
+      <span class="sb-item" id="sbVideo"></span>
+      <span class="sb-item" id="sbLink"></span>
+    </footer>
+  </section>
+
+  <!-- Type text -->
+  <dialog class="dialog" id="typeDialog" aria-labelledby="typeTitle">
+    <form method="dialog" class="dialog-body" id="typeForm">
+      <header class="dialog-head">
+        <h2 id="typeTitle">Type text on the other PC</h2>
+        <button class="icon-btn" value="cancel" aria-label="Close" title="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="dialog-sub">LocalKVM presses each key for you, so this works even where pasting is blocked.</p>
+      <textarea id="typeText" rows="7" spellcheck="false" aria-label="Text to type" maxlength="10000"></textarea>
+      <div class="fields two">
+        <label class="field"><span>Other PC's keyboard layout</span>
+          <select id="typeLayout"><option value="us">English (US)</option><option value="fr">French (AZERTY)</option></select>
+        </label>
+        <label class="field"><span>Speed</span>
+          <select id="typeSpeed"><option value="fast">Fast</option><option value="normal">Normal</option><option value="careful">Careful, for slow PCs</option></select>
+        </label>
+      </div>
+      <p class="dialog-warn" id="typeWarn" hidden></p>
+      <footer class="dialog-actions">
+        <button type="button" class="btn" id="pasteBtn"><svg aria-hidden="true"><use href="#i-paste"/></svg>Paste from clipboard</button>
+        <span class="flex" aria-hidden="true"></span>
+        <button class="btn" value="cancel">Cancel</button>
+        <button type="button" class="btn-primary" id="typeGo">Type it</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog class="drawer" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="drawer-body">
+      <header class="dialog-head">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="icon-btn" value="close" aria-label="Close" title="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+
+      <section class="set-group" aria-labelledby="setMouse">
+        <h3 id="setMouse">Mouse</h3>
+        <label class="field"><span>Wheel sensitivity</span>
+          <span class="range-row"><input type="range" id="setScroll" min="30" max="240" step="10"><output id="setScrollOut"></output></span>
+        </label>
+        <label class="check"><input type="checkbox" id="setInvert"><span>Reverse scroll direction</span></label>
+        <fieldset class="calib">
+          <legend>Screen edges</legend>
+          <p class="hint">Use these if clicks land off target, for example when the other PC has two monitors or the capture card adds black borders. Values are percent of the other PC's desktop. <em>Find the edges automatically</em> moves the other PC's pointer to seven places along a diagonal and reads where it appears; it clicks nothing.</p>
+          <div class="fields four">
+            <label class="field"><span>Left</span><input type="number" id="calX0" min="0" max="100" step="0.1"></label>
+            <label class="field"><span>Top</span><input type="number" id="calY0" min="0" max="100" step="0.1"></label>
+            <label class="field"><span>Right</span><input type="number" id="calX1" min="0" max="100" step="0.1"></label>
+            <label class="field"><span>Bottom</span><input type="number" id="calY1" min="0" max="100" step="0.1"></label>
+          </div>
+          <button class="link-btn" id="calAuto" type="button">Find the edges automatically</button>
+          <button class="link-btn" id="calReset" type="button">Reset to the full screen</button>
+        </fieldset>
+      </section>
+
+      <section class="set-group" aria-labelledby="setKeys">
+        <h3 id="setKeys">Keyboard</h3>
+        <label class="check"><input type="checkbox" id="setAltGr"><span>Fix AltGr for Windows targets (prevents an extra Ctrl press)</span></label>
+        <label class="field"><span>Windows key while in a window</span>
+          <select id="setWinKey">
+            <option value="fullscreen">Only send it in full screen</option>
+            <option value="always">Always send it (this PC's Start menu opens too)</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="set-group" aria-labelledby="setLink">
+        <h3 id="setLink">ESP32 link</h3>
+        <div class="fields two">
+          <label class="field"><span>Reply timeout (ms)</span><input type="number" id="tAck" min="5" max="2000"></label>
+          <label class="field"><span>Retries</span><input type="number" id="tRetries" min="0" max="20"></label>
+          <label class="field"><span>Keep-alive while a key is held (ms)</span><input type="number" id="tKeep" min="50" max="400"></label>
+          <label class="field"><span>Ping every (ms)</span><input type="number" id="tPing" min="200" max="10000"></label>
+        </div>
+        <label class="field"><span>Firmware folder (read for command numbers and the ESP32's address)</span>
+          <input id="fwDir" spellcheck="false" autocomplete="off">
+        </label>
+        <p class="hint" id="fwFound"></p>
+        <button class="btn small" id="saveLink" type="button">Save link settings</button>
+      </section>
+
+      <section class="set-group" aria-labelledby="setMap">
+        <h3 id="setMap">Command map</h3>
+        <p class="hint" id="mapSummary"></p>
+        <table class="map-table" id="mapTable"></table>
+        <label class="check danger"><input type="checkbox" id="mapVerified"><span>Keyboard and mouse use this map. Turn this on only after checking every command against protocol_defs.h.</span></label>
+      </section>
+
+      <p class="version">LocalKVM Agent <span id="versionText"></span></p>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</div>
+</body>
+</html>

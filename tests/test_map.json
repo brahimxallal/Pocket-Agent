@@ -1,0 +1,17 @@
+{
+  "_readme": "Test map for the tests and the fake ESP32 v2: the flashed firmware's real opcodes, written as CMD_* names (looked up in the header when there is one, else the built-in value) and as plain hex numbers, so both paths are exercised.",
+  "verified": true,
+  "sync": null,
+  "firmware": {
+    "ping": "CMD_PING",
+    "release_all": "0x02",
+    "key_press": "CMD_KEY_PRESS",
+    "key_release": "0x11",
+    "mouse_move_abs": "CMD_MOUSE_MOVE_ABS",
+    "mouse_button": "0x21",
+    "mouse_click": "CMD_MOUSE_CLICK",
+    "mouse_scroll": "0x23",
+    "mouse_move_rel": "CMD_MOUSE_MOVE_REL",
+    "stop": "0xFF"
+  }
+}

@@ -1,0 +1,187 @@
+// Production function bodies are inserted by pytest. No hardware or sockets.
+#include "sequence.h"
+#include "tailnet_guard.h"
+#include <atomic>
+#include <cstdio>
+#include <cstring>
+#include <functional>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#define CHECK(x) do { if(!(x)) throw std::runtime_error(#x); } while(false)
+using SemaphoreHandle_t=int;
+using TaskHandle_t=void*;
+using esp_timer_handle_t=int;
+using esp_err_t=int;
+static const int portMAX_DELAY=0, GPIO_NUM_0=0, ESP_OK=0;
+static const unsigned WK_UART_FAST_BAUD=250000;
+static int64_t clock_us=0;
+static unsigned sent=0, released=0, opened=0, random_id=0, ready_calls=0;
+static unsigned safety_remaining=1;
+static bool release_ok=true, gate_lost=false;
+static uint32_t gate_epoch=1;
+static std::function<void()> after_safety;
+struct StopTask {};
+static int gpio_get_level(int) { return 1; }
+static int64_t esp_timer_get_time() { return clock_us; }
+static void timer_sleep(int,TaskHandle_t&,uint32_t us) { clock_us+=us; }
+static uint32_t tailnet_epoch() { return gate_epoch; }
+static bool tailnet_lost(uint32_t binding) { return binding && gate_lost; }
+static bool tailnet_cleanup_needed(uint32_t binding,bool cleaned) { return !cleaned && tailnet_lost(binding); }
+// @GLOBALS@
+static void xSemaphoreTake(int handle,int) {
+    if(handle==player_ready && ++ready_calls>1) throw StopTask{};
+}
+static void xSemaphoreGive(int) {}
+static int pdMS_TO_TICKS(int ms) { return ms; }
+static void vTaskDelay(int) {
+    if(after_safety) { auto fn=after_safety; after_safety=nullptr; fn(); }
+    if(!--safety_remaining) throw StopTask{};
+}
+static bool uart_command(uint8_t op,const uint8_t * =nullptr) {
+    if(op==wireless::RELEASE) { ++released; if(!release_ok) { control_ok=false; absolute_capability.invalidate(wireless::UART_USB_UNCONFIRMED); } return release_ok; }
+    ++sent; return true;
+}
+static bool release_uart() { return uart_command(wireless::RELEASE); }
+static bool open_uart_session(bool) { ++opened; return true; }
+// @LIFECYCLE@
+struct httpd_req_t {
+    int content_len=0; size_t received=0; std::vector<uint8_t> body;
+    int status=200; std::string response; uint32_t query_seq=1, binding=0;
+};
+static bool authenticate(httpd_req_t *req,uint32_t *binding=nullptr) { if(binding) *binding=req->binding; return true; }
+static bool read_body(httpd_req_t*,char *out,size_t) { strcpy(out,"{}"); return true; }
+static void random_hex(char *out) { snprintf(out,33,"%032x",++random_id); }
+static void absolute_status(char *out,size_t n,bool) { snprintf(out,n,"{}"); }
+static int hex_digit(char c) { return c>='0' && c<='9'?c-'0':c>='a' && c<='f'?c-'a'+10:-1; }
+static int error(httpd_req_t *req,const char *status,const char *message) { req->status=std::stoi(status); req->response=message; return 0; }
+static int json_reply(httpd_req_t *req,const char *text) { req->response=text; return 0; }
+static bool sequence_query(httpd_req_t *req,uint32_t &seq,unsigned &wait,bool) { seq=req->query_seq; wait=0; return true; }
+static int sequence_reply(httpd_req_t *req,uint32_t seq,unsigned) {
+    if(!player.present || player.result.seq!=seq) return error(req,"404","missing");
+    req->response=player.result.state; return 0;
+}
+static int httpd_req_get_hdr_value_str(httpd_req_t*,const char*,char *out,size_t) { strcpy(out,"application/octet-stream"); return ESP_OK; }
+static int httpd_req_recv(httpd_req_t *req,char *out,size_t length) {
+    size_t n=std::min(length,req->body.size()-req->received);
+    memcpy(out,req->body.data()+req->received,n); req->received+=n; return int(n);
+}
+// @HANDLERS@
+static void safety_passes(unsigned count=1) {
+    safety_remaining=count; try { safety_task(nullptr); } catch(const StopTask&) {}
+}
+static void play_to_end() { ready_calls=0; try { player_task(nullptr); } catch(const StopTask&) {} }
+static std::vector<uint8_t> make_body(uint32_t seq) {
+    std::vector<uint8_t> data(sequence::HEADER+8*sequence::STEP+sequence::TRAILER,0);
+    memcpy(data.data(),"PKS1",4);
+    for(unsigned i=0;i<16;++i) data[4+i]=uint8_t(hex_digit(session[2*i])*16+hex_digit(session[2*i+1]));
+    wireless::put(data.data()+20,seq); wireless::put16(data.data()+24,8);
+    for(unsigned i=0;i<8;++i) { auto step=data.data()+sequence::HEADER+i*sequence::STEP; step[0]=wireless::REPORT; wireless::put16(step+2,1000); }
+    wireless::put(data.data()+data.size()-4,wireless::crc(data.data(),data.size()-4)); return data;
+}
+static bool current_lan=false;
+static uint32_t owner(bool lan=false) { return WK_TAILNET && !lan ? tailnet::BOUND|gate_epoch : 0; }
+static void connect(bool lan=false) {
+    current_lan=lan;
+    httpd_req_t req; req.binding=owner(lan); connect_handler(&req);
+    CHECK(req.status==200 && control_active());
+}
+static httpd_req_t post(uint32_t seq,const std::vector<uint8_t> *saved=nullptr,int route_lan=-1) {
+    httpd_req_t req; req.body=saved?*saved:make_body(seq); req.content_len=int(req.body.size());
+    req.binding=owner(route_lan<0 ? current_lan : route_lan!=0);
+    sequence_post_handler(&req); return req;
+}
+static httpd_req_t get_req(int route_lan=-1) {
+    httpd_req_t req; req.binding=owner(route_lan<0 ? current_lan : route_lan!=0);
+    sequence_get_handler(&req); return req;
+}
+static void get() { CHECK(get_req().status==200); }
+static httpd_req_t release_req(int route_lan=-1) {
+    httpd_req_t req; req.binding=owner(route_lan<0 ? current_lan : route_lan!=0);
+    release_handler(&req); return req;
+}
+static void check_expired(bool remote=true) {
+    CHECK(!player.running() && !strcmp(player.result.reason,"lease"));
+    CHECK(released==1 && player.result.released==int(release_ok));
+    if(WK_TAILNET && remote) {
+        CHECK(!control_active());
+        const uint32_t before=link_epoch; safety_passes(3);
+        CHECK(link_epoch==before+1 && !control_active());
+        const unsigned cleanup_releases=released; safety_passes();
+        CHECK(link_epoch==before+1 && released==cleanup_releases);
+    } else CHECK(control_active());
+}
+static void run(const std::string &name) {
+    std::vector<uint8_t> storage(sequence::MAX_BODY); sequence_body=storage.data();
+    control_mutex=1; player_ready=2; online=true; link_epoch=10;
+    const bool lan=name=="lan_owner" || name=="route_mismatch"; connect(lan);
+    if(name=="route_mismatch") {
+        // LAN session rejects tailnet /sequence (POST & GET) and /release without cancelling.
+        auto body1=make_body(1); CHECK(post(1,&body1).status==200 && player.running());
+#if WK_TAILNET
+        CHECK(get_req(0).status==409 && player.running() && released==0);
+        CHECK(post(1,&body1,0).status==409 && player.running() && released==0);
+        CHECK(post(2,nullptr,0).status==409 && player.running() && released==0);
+        CHECK(release_req(0).status==409 && player.running() && !sequence_cancel && released==0);
+        CHECK(release_req(1).status==200 && !player.running() && released==1);
+        // Tailnet session rejects LAN /sequence (POST & GET) and /release without cancelling.
+        connect(false); auto body2=make_body(1); CHECK(post(1,&body2).status==200 && player.running());
+        CHECK(get_req(1).status==409 && player.running() && released==1);
+        CHECK(post(1,&body2,1).status==409 && player.running() && released==1);
+        CHECK(post(2,nullptr,1).status==409 && player.running() && released==1);
+        CHECK(release_req(1).status==409 && player.running() && !sequence_cancel && released==1);
+        // Stale tailnet epoch cannot release an active tailnet session either.
+        {
+            httpd_req_t stale; stale.binding=tailnet::BOUND|(gate_epoch+99);
+            release_handler(&stale);
+            CHECK(stale.status==409 && player.running() && !sequence_cancel && released==1);
+        }
+        CHECK(release_req(0).status==200 && !player.running() && released==2);
+#else
+        CHECK(release_req().status==200 && !player.running() && released==1);
+#endif
+        return;
+    }
+    if(name=="idle") { clock_us=3600000000LL; safety_passes(); CHECK(control_active()); return; }
+    auto original=make_body(1); CHECK(post(1,&original).status==200);
+    if(name=="renew_boundary") {
+        clock_us=2499999; get(); CHECK(sequence_lease_us==clock_us);
+        clock_us=2500000; get(); CHECK(player.running() && control_active() && released==0); return;
+    }
+    if(name=="player_expiry") play_to_end();
+    else {
+        clock_us=2500000;
+        if(name=="release_failure") release_ok=false;
+        if(name=="gate_and_lease" && WK_TAILNET) { gate_lost=true; ++gate_epoch; }
+        if(name=="post_expiry") CHECK(post(1,&original).status==200);
+        // A new body received while busy is never copied into the running buffer.
+        // LAN returns busy; tailnet returns inactive after revoking the owner.
+        else if(name=="new_post_expiry") {
+            auto result=post(2); CHECK(result.status==409);
+            CHECK(result.response==(WK_TAILNET?"Session invalid; reconnect explicitly":"busy"));
+        }
+        else get();
+    }
+    if(name=="replacement_owner" || name=="replacement_lan") {
+        connect(name=="replacement_lan"); const uint32_t epoch=link_epoch; safety_passes(3);
+        CHECK(control_active() && link_epoch==epoch); CHECK(post(1).status==200); return;
+    }
+    if(name=="release_failure" && !WK_TAILNET) { CHECK(!control_active() && player.result.released==0); return; }
+    check_expired(!lan);
+    if(name=="retained" || name=="reconnect") {
+        const unsigned before=sent;
+        CHECK(post(1,&original).status==200 && !strcmp(player.result.state,"cancelled"));
+        CHECK(sent==before);
+        if(WK_TAILNET) CHECK(post(2).status==409 && sent==before);
+        if(name=="reconnect") {
+            connect(); CHECK(post(1,&original).status==409);
+            CHECK(post(1).status==200 && player.running());
+            CHECK(player.result.completed==0 && sent==before);
+        }
+    }
+}
+int main(int argc,char **argv) {
+    try { CHECK(argc==2); run(argv[1]); return 0; }
+    catch(const std::exception &error) { std::cerr<<error.what()<<'\n'; return 1; }
+}

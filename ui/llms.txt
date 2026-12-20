@@ -1,0 +1,164 @@
+# LocalKVM Agent
+
+## Local skill startup
+
+Before target input, the host should load the controls guide skills/localkvm-controls/SKILL.md
+under CODEX_HOME (default ~/.codex). If local files are unavailable, report that limitation;
+never claim they loaded. The host loads files; this page does not export private skill
+contents. Skill loading does not authorize private-data export. Ordinary target-PC work keeps the general control protocol below.
+
+## Current control protocol
+
+Agents start unpaused without a supervision setup step or periodic run limits.
+Resume is available through authenticated API/tools when instructed to continue after Pause.
+After Resume, obtain a new observation. Obtain /screenshot?fresh=1 and bind actions to its
+X-Observation-Id and X-Control-Epoch using observation_id and control_epoch fields.
+Use a unique non-sensitive request_id per intent. With space="screenshot", x/y are pixels
+of that exact returned image, including its crop. Old observations fail after source/control
+changes or expiry. A stale source cannot authorize coordinates; unknown source age is not
+proof of physical freshness. The live console can change after you inspect it.
+Read X-Source-Age-Basis (MCP metadata: source_age_basis): capture_time is the browser's
+capture estimate; track_timeline confirms raw track progress with a lower bound on age;
+video_presentation measures rendering progress. None proves physical HDMI buffering age.
+Limit: 200 actions/batch. Prefer one meaningful action then verification.
+Stop on paused/stale_control/uncertainty; do not silently undo a human pause.
+An input ACK is not application success: fetch a fresh image and verify the visible result.
+After timeout/lost response, inspect /tickets/<id> or /requests/<request_id>; never replay
+blindly. History is in memory for 600 seconds after completion; missing history is not proof
+that input was not sent. Default MCP/browser-use tools require observation IDs.
+Screens can contain private material. Cropping is not a guarantee of photo-only disclosure.
+Cloud use requires separate operator authorization for the data, destination and task.
+The older REST examples below omit context fields; add them for observation-bound actions.
+
+> LocalKVM Agent lets you see and control a second, remote PC: its screen arrives through an
+> HDMI capture card, and keyboard/mouse input reaches it through an ESP32-S3 USB keyboard/mouse
+> bridge. It runs only on this computer, at http://127.0.0.1:8766 (the port can differ; use the
+> address this file was served from).
+
+You can use it in two ways: (A) the agent console web page, built for browser agents such as
+browser-use or Claude in Chrome, or (B) the local REST API, for tool-calling agents and scripts.
+
+## A. The agent console page: /agent
+
+Open /agent in the browser that the LocalKVM Agent window opened (or any browser on this PC).
+
+- The picture on the left is the remote PC's screen, refreshed about 3 times per second.
+  Rulers along the top and left and an optional grid mark every 10 %.
+- Coordinates are PERCENT of the remote screen: X 0 = left edge, 100 = right edge;
+  Y 0 = top edge, 100 = bottom edge.
+- Click: click the picture at the spot you want (left click), right-click it for a right click,
+  or fill "X (% of width)" and "Y (% of height)" and press "Click", "Double-click",
+  "Right-click" or "Move pointer". Press, move more than 6 px and release on the picture to drag.
+  The mouse wheel over the picture scrolls the remote PC.
+- Precision: fill X/Y and press "Zoom around X/Y". A 4x magnified snapshot appears with fine
+  rulers in full-screen percent; clicking inside it clicks the remote PC at that exact spot.
+- Type: write the text in "Text to type", choose the remote keyboard layout (us or fr), then
+  press "Type on the remote PC". Tick "Press Enter after typing" to submit.
+- Keys: write a combination in "Keys to press" (for example ctrl+c, win+r, alt+tab, enter) and
+  press "Press keys", or use the quick key buttons (Enter, Esc, Tab, arrows, Ctrl+C, Win+R...).
+  Separate combinations pressed one after another with a comma: "ctrl+a, ctrl+c".
+- Keyboard passthrough: focus the passthrough box and press keys; each key press goes to the
+  remote PC (text as typing, Enter/arrows/shortcuts as key presses). Shift+Tab leaves the box.
+- Scroll and Drag have their own labelled fields and buttons.
+- The result of every action appears under the picture: "Done: ... (84 ms)" or
+  "Failed: <error> (<code>)". The last 30 actions are listed under "Recent actions".
+- The header shows the state in words: Link, Keyboard/mouse, Agent (idle, working, paused)
+  and Picture (size and age).
+- Work in small steps: after acknowledgement, obtain a fresh observation and check the
+  application effect. Wait and observe again only if that state needs more time to settle.
+  MCP and browser-use action tools accept observe={} to return the acknowledgement and
+  a fresh observation in one call. If only capture fails, observe again; never replay input.
+- If there is no picture, the page says so. The LocalKVM Agent window normally owns the capture
+  card; open it, or press "Start the capture here" to let the console read the card itself.
+
+## B. The REST API: /api/agent/v1
+
+Authentication for local tools: header `Authorization: Bearer <agent token>`. The agent token is
+the one line in the file `agent-token` next to LocalKVM Agent's config.json, or run
+`python LocalKVM.pyw --print-agent-token`. Every POST needs a JSON object body (`{}` if empty).
+Requests must come from this PC (127.0.0.1 or localhost). The full schema is at
+GET /api/agent/v1/openapi.json.
+
+Endpoints:
+- GET  /status                  -> link, keyboard/mouse, agent, screen, limits, capabilities
+- GET  /screenshot?format=jpeg|png&quality=0.1..1&max_width=64..3840&grid=0|1&fresh=0|1&roi=x,y,width,height
+                                -> image (`fresh=1` bypasses cache/in-flight reuse; `roi` crops in
+                                   full-source pixels before encoding). Headers: X-Screen-Width/Height
+                                   (full capture size), X-Image-Width/Height, X-Crop-X/Y/Width/Height,
+                                   X-Observation-Id, X-Control-Epoch, X-Source-Generation,
+                                   X-Frame-Freshness (fresh|stale|unknown), X-Frame-Age-Ms (relay
+                                   receipt age), X-Source-Mode, X-Source-Age-Basis, and optional
+                                   X-Source-Age-Ms, X-Source-Seq, X-Capture-Ms, X-Encode-Ms.
+- POST /actions                 {"actions":[...], "space":"percent", "observation_id":"...",
+                                 "control_epoch":"...", "request_id":"...", "timeout_ms":30000}
+- POST /click /double_click /move /drag /scroll /type /key /key_down /key_up
+       /mouse_down /mouse_up /release_all /wait
+                                (one action's fields + optional space, observation_id,
+                                 control_epoch, request_id, timeout_ms)
+- GET  /tickets/<id>            -> current result of a long action (after a 504 "pending")
+- GET  /requests/<request_id>   -> look up an action by request_id after a timeout or lost response
+                                   (404 means unknown outcome, never proof input was not sent)
+- POST /pause {"reason":"..."}  POST /resume {}  POST /release {}
+- POST /emergency_stop {"confirm": true}   (see Safety)
+
+Coordinates: "space" is px (pixels of the full capture frame, the default), norm (0..1),
+norm1000 (0..1000), percent (0..100) or screenshot (pixels of the exact returned observation
+image, including its crop; requires observation_id). x/y omitted = the last agent pointer position.
+
+Actions (type + fields):
+- move: x, y
+- click: x, y, button (left|right|middle|back|forward), count 1..3
+- double_click: x, y, button
+- mouse_down / mouse_up: x, y, button
+- drag: x1, y1, x2, y2 (or from:[x,y], to:[x,y]), button, steps 1..60, hold_ms 0..1000
+- scroll: x, y, direction up|down, amount 1..50 notches (or dy, positive = down)
+- type: text, layout us|fr, speed fast|normal|careful
+- key: keys = "ctrl+c" or ["ctrl+a", "ctrl+c"], hold_ms 10..2000
+- key_down / key_up: key
+- release_all
+- wait: ms 0..10000
+
+Key names (case-insensitive, + joins a combination): ctrl, shift, alt, altgr, win (also meta,
+cmd), a-z, 0-9, f1-f24, enter, esc, tab, space, backspace, delete, insert, home, end, pageup,
+pagedown, up/arrowup, down/arrowdown, left/arrowleft, right/arrowright, capslock, printscreen,
+menu, minus, equal, bracketleft, bracketright, backslash, semicolon, quote, backquote, comma,
+period, slash, num0-num9, numenter. DOM code names (KeyA, ArrowUp) and Playwright names
+(Control, Meta, PageUp) work too.
+
+Result: {"ok":true, "ticket":12, "status":"done|failed|cancelled|pending", "elapsed_ms":84,
+"results":[{"index":0,"type":"click","ok":true,"status":"done","detail":""}], "error":"",
+"code":"", "request_id":"req-1", "retryable":false, "outcome_known":true,
+"input_acknowledged":true, "application_verified":false}. A call returns only after the ESP32
+acknowledged every action, or failed; input_acknowledged confirms HID delivery, while
+application_verified is always false (fetch a fresh screenshot to verify the screen changed).
+Error codes: bad_request 400, unauthorized 401, bad_origin 403, disabled 403, not_found 404,
+paused 409, killed 409, hid_off 409, cancelled 409, stale_control 409, stale_observation 409,
+conflict 409, failed 502, offline 503, no_screen 503, busy 503, timeout 504.
+
+Examples (bash; in PowerShell use curl.exe and $env:TOKEN):
+
+    TOKEN=$(cat agent-token)
+    BASE=http://127.0.0.1:8766/api/agent/v1
+    curl -s -H "Authorization: Bearer $TOKEN" $BASE/status
+    curl -s -H "Authorization: Bearer $TOKEN" -o screen.jpg "$BASE/screenshot?format=jpeg&max_width=1280&grid=1"
+    curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+         -d '{"x":50,"y":50,"space":"percent"}' $BASE/click
+    curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+         -d '{"text":"hello world","layout":"us"}' $BASE/type
+    curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+         -d '{"keys":"ctrl+s"}' $BASE/key
+    curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+         -d '{"actions":[{"type":"click","x":12.5,"y":96},{"type":"wait","ms":800},{"type":"type","text":"notepad"},{"type":"key","keys":"enter"}],"space":"percent"}' $BASE/actions
+
+## Safety
+
+- A person can pause you at any time (status agent.paused, actions fail with
+  "paused"). When paused, stop and wait; do not try to resume yourself unless told to.
+- If keys or buttons seem stuck, call POST /release (or press "Release all keys and buttons").
+- Emergency stop (POST /emergency_stop with {"confirm": true}) latches the ESP32's kill switch:
+  keyboard and mouse stay dead until a person physically resets the ESP32. Use it only when
+  something is going wrong, never as a normal "cancel".
+- Screenshots and typed text are private data of the remote PC. The API is loopback-only,
+  but an agent driven by a cloud model can send screenshots and action data to that
+  provider: do so only with the operator's permission. Never type passwords or secrets you were
+  not explicitly given for this purpose.

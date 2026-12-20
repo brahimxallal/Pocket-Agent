@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+set -eu
+umask 077
+mkdir -p "$HOME/.local/state/pocket-agent/service-log"
+exec svlogd -tt "$HOME/.local/state/pocket-agent/service-log"

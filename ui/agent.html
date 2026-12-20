@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="kvm-token" content="{{TOKEN}}">
+  <meta name="kvm-version" content="{{VERSION}}">
+  <meta name="description" content="LocalKVM Agent console: see and control a remote PC (picture, mouse, keyboard). Built for AI browser agents.">
+  <title>LocalKVM Agent console</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="agent.css">
+  <script src="frame.js" defer></script>
+  <script src="agent.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="title-row">
+    <h1>LocalKVM Agent console</h1>
+    <nav class="top-links" aria-label="Guides">
+      <a id="linkLlms" data-testid="linkLlms" href="/llms.txt" target="_blank" rel="noopener">Guide for AI agents (llms.txt)</a>
+    </nav>
+  </div>
+  <div class="status-line" aria-label="Status">
+    <p id="stLink" data-testid="stLink" role="status" data-state="unknown">Link: checking</p>
+    <p id="stHid" data-testid="stHid" role="status" data-state="unknown">Keyboard/mouse: checking</p>
+    <p id="stAgent" data-testid="stAgent" role="status" data-state="unknown">Agent: checking</p>
+    <p id="stScreen" data-testid="stScreen" role="status" aria-live="off" data-state="unknown">Picture: checking</p>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="screen-col" id="screenSection" aria-labelledby="screenHeading">
+    <h2 id="screenHeading" class="vh">Remote screen</h2>
+
+    <div class="notice-box" id="noScreen" data-testid="noScreen" hidden>
+      <p id="noScreenText">No picture yet: open the LocalKVM Agent window (it owns the capture card), or start the capture here.</p>
+      <div class="buttons">
+        <button type="button" id="startLocalCapture" data-testid="startLocalCapture">Start the capture here</button>
+      </div>
+    </div>
+
+    <div class="screen-frame" id="screenFrame" hidden>
+      <div class="ruler-corner" aria-hidden="true">%</div>
+      <div class="ruler ruler-x" aria-hidden="true">
+        <span class="p0">0</span><span class="p10">10</span><span class="p20">20</span><span class="p30">30</span><span class="p40">40</span><span class="p50">50</span><span class="p60">60</span><span class="p70">70</span><span class="p80">80</span><span class="p90">90</span><span class="p100">100</span>
+      </div>
+      <div class="ruler ruler-y" aria-hidden="true">
+        <span class="p0">0</span><span class="p10">10</span><span class="p20">20</span><span class="p30">30</span><span class="p40">40</span><span class="p50">50</span><span class="p60">60</span><span class="p70">70</span><span class="p80">80</span><span class="p90">90</span><span class="p100">100</span>
+      </div>
+      <div class="screen-wrap" id="screenWrap">
+        <img id="screen" data-testid="screen" alt="Live picture of the remote PC. Clicking it clicks the remote PC at that spot." draggable="false">
+        <div class="grid-overlay" id="gridOverlay" aria-hidden="true"></div>
+        <div class="zoom-box" id="zoomBox" aria-hidden="true" hidden></div>
+        <div class="click-marker" id="clickMarker" aria-hidden="true" hidden></div>
+      </div>
+    </div>
+
+    <div class="screen-meta">
+      <label class="check" for="gridToggle"><input type="checkbox" id="gridToggle" data-testid="gridToggle" checked>Show the 10 % grid</label>
+      <label class="check" for="liveToggle"><input type="checkbox" id="liveToggle" data-testid="liveToggle" checked>Refresh the picture (3 per second)</label>
+      <button type="button" id="refreshNow" data-testid="refreshNow">Refresh the picture now</button>
+      <button type="button" id="fullScreenPicture" data-testid="fullScreenPicture">Full screen</button>
+      <label class="check" for="autoDetail"><input type="checkbox" id="autoDetail" data-testid="autoDetail">Auto detail around the last action</label>
+      <p class="readout" id="pointerReadout" data-testid="pointerReadout" aria-live="off">Pointer: not over the picture</p>
+    </div>
+    <p class="hint" id="pictureNotice" role="status" hidden></p>
+    <p class="hint" id="pictureTiming" aria-live="off"></p>
+
+    <div class="notice-box" id="localCaptureBar" data-testid="localCaptureBar" hidden>
+      <p id="localCaptureText">This page is the picture source.</p>
+      <div class="row">
+        <div class="field">
+          <label for="captureDevice">Capture device on this page</label>
+          <select id="captureDevice" data-testid="captureDevice"></select>
+        </div>
+        <button type="button" id="stopLocalCapture" data-testid="stopLocalCapture">Stop the capture here</button>
+      </div>
+    </div>
+    <video id="localVideo" class="offscreen" muted playsinline aria-hidden="true" tabindex="-1"></video>
+
+    <p id="lastResult" data-testid="lastResult" role="status" aria-live="polite" data-level="idle">No action yet.</p>
+
+    <section class="panel" id="zoomPanel" data-testid="zoomPanel" aria-labelledby="zoomHeading" hidden>
+      <div class="panel-head">
+        <h2 id="zoomHeading">Zoom (4 times larger)</h2>
+        <button type="button" id="zoomClose" data-testid="zoomClose">Close the zoom</button>
+      </div>
+      <p class="hint" id="zoomCaption"></p>
+      <canvas id="zoomView" data-testid="zoomView" role="img" aria-label="Zoomed snapshot of the remote PC around X/Y, with rulers in percent of the full screen. Clicking it clicks the remote PC at that spot." aria-describedby="zoomCaption"></canvas>
+    </section>
+
+    <section class="panel" aria-labelledby="logHeading">
+      <h2 id="logHeading">Recent actions (newest first)</h2>
+      <ol class="log" id="actionLog" data-testid="actionLog"></ol>
+    </section>
+  </section>
+
+  <section class="controls-col" aria-label="Controls">
+    <section class="panel help" id="agentHelp" data-testid="agentHelp" aria-labelledby="helpHeading">
+      <h2 id="helpHeading">How to use this page (for AI agents)</h2>
+      <ul>
+        <li>This page controls a second, remote PC. The picture is that PC's screen; your clicks and keys go to it through a USB keyboard/mouse bridge.</li>
+        <li><strong>Coordinates are percent of the remote screen</strong>: X 0 = left edge, 100 = right edge; Y 0 = top, 100 = bottom. Read them off the rulers and the grid.</li>
+        <li><strong>Click</strong>: click the picture at the spot you want, or fill X and Y below and press Click. Right-click and drag work on the picture too. For small targets use "Zoom around X/Y" and click inside the zoom.</li>
+        <li><strong>Type</strong>: put the text in "Text to type" and press "Type on the remote PC". <strong>Keys</strong>: write a combination in "Keys to press" (for example ctrl+c, win+r, alt+tab, enter) and press "Press keys", or use a quick key button.</li>
+        <li><strong>After every action, wait about 1 second and look at the picture again</strong> before the next step. The result of each action appears under the picture ("Done: ..." or "Failed: ...").</li>
+        <li>If keys or buttons seem stuck, press "Release all keys and buttons". <strong>Never press Emergency stop unless something is going wrong</strong>: it locks the hardware until a person resets it. A person can pause you at any time; when paused, wait.</li>
+        <li>Full guide and REST API: <a id="helpLlms" data-testid="helpLlms" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>.</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="clickHeading">
+      <h2 id="clickHeading">Click and move</h2>
+      <div class="row">
+        <div class="field">
+          <label for="clickX">X (% of width)</label>
+          <input type="number" id="clickX" data-testid="clickX" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 to 100" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="clickY">Y (% of height)</label>
+          <input type="number" id="clickY" data-testid="clickY" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0 to 100" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="clickButton">Mouse button</label>
+          <select id="clickButton" data-testid="clickButton">
+            <option value="left" selected>Left</option>
+            <option value="right">Right</option>
+            <option value="middle">Middle</option>
+          </select>
+        </div>
+      </div>
+      <div class="buttons">
+        <button type="button" class="primary" id="doClick" data-testid="doClick">Click</button>
+        <button type="button" id="doDoubleClick" data-testid="doDoubleClick">Double-click</button>
+        <button type="button" id="doRightClick" data-testid="doRightClick">Right-click</button>
+        <button type="button" id="doMove" data-testid="doMove">Move pointer</button>
+        <button type="button" id="doZoom" data-testid="doZoom">Zoom around X/Y</button>
+      </div>
+      <p class="hint">Clicking the picture fills X and Y. Click and Double-click use the mouse button chosen above.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="typeHeading">
+      <h2 id="typeHeading">Type text</h2>
+      <div class="field">
+        <label for="typeText">Text to type</label>
+        <textarea id="typeText" data-testid="typeText" rows="3" maxlength="5000" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="typeLayout">Remote keyboard layout</label>
+          <select id="typeLayout" data-testid="typeLayout">
+            <option value="us" selected>English (US)</option>
+            <option value="fr">French (AZERTY)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="typeSpeed">Typing speed</label>
+          <select id="typeSpeed" data-testid="typeSpeed">
+            <option value="fast">Fast</option>
+            <option value="normal" selected>Normal</option>
+            <option value="careful">Careful (slow PCs)</option>
+          </select>
+        </div>
+      </div>
+      <label class="check" for="typeEnter"><input type="checkbox" id="typeEnter" data-testid="typeEnter">Press Enter after typing</label>
+      <div class="buttons">
+        <button type="button" class="primary" id="doType" data-testid="doType">Type on the remote PC</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="keysHeading">
+      <h2 id="keysHeading">Keys and shortcuts</h2>
+      <div class="row">
+        <div class="field grow">
+          <label for="keyCombo">Keys to press</label>
+          <input type="text" id="keyCombo" data-testid="keyCombo" placeholder="e.g. ctrl+c, win+r, alt+tab, enter" autocomplete="off" spellcheck="false" aria-describedby="keyComboHint">
+        </div>
+        <button type="button" class="primary" id="doKey" data-testid="doKey">Press keys</button>
+      </div>
+      <p class="hint" id="keyComboHint">Join keys held together with +. Separate combinations pressed one after another with a comma.</p>
+      <div class="keys-grid" role="group" aria-label="Quick keys">
+        <button type="button" id="keyEnter" data-testid="keyEnter" data-keys="enter" aria-label="Enter key">Enter</button>
+        <button type="button" id="keyEsc" data-testid="keyEsc" data-keys="esc" aria-label="Esc (Escape key)">Esc</button>
+        <button type="button" id="keyTab" data-testid="keyTab" data-keys="tab" aria-label="Tab key">Tab</button>
+        <button type="button" id="keyBackspace" data-testid="keyBackspace" data-keys="backspace" aria-label="Backspace key">Backspace</button>
+        <button type="button" id="keyDelete" data-testid="keyDelete" data-keys="delete" aria-label="Delete key">Delete</button>
+        <button type="button" id="keyArrowUp" data-testid="keyArrowUp" data-keys="arrowup" aria-label="Arrow up key">Arrow up</button>
+        <button type="button" id="keyArrowDown" data-testid="keyArrowDown" data-keys="arrowdown" aria-label="Arrow down key">Arrow down</button>
+        <button type="button" id="keyArrowLeft" data-testid="keyArrowLeft" data-keys="arrowleft" aria-label="Arrow left key">Arrow left</button>
+        <button type="button" id="keyArrowRight" data-testid="keyArrowRight" data-keys="arrowright" aria-label="Arrow right key">Arrow right</button>
+        <button type="button" id="keyHome" data-testid="keyHome" data-keys="home" aria-label="Home key">Home</button>
+        <button type="button" id="keyEnd" data-testid="keyEnd" data-keys="end" aria-label="End key">End</button>
+        <button type="button" id="keyPageUp" data-testid="keyPageUp" data-keys="pageup" aria-label="Page up key">Page up</button>
+        <button type="button" id="keyPageDown" data-testid="keyPageDown" data-keys="pagedown" aria-label="Page down key">Page down</button>
+        <button type="button" id="keyWin" data-testid="keyWin" data-keys="win" aria-label="Win (Windows key, opens Start)">Win</button>
+        <button type="button" id="keyCtrlA" data-testid="keyCtrlA" data-keys="ctrl+a" aria-label="Ctrl+A (select all)">Ctrl+A</button>
+        <button type="button" id="keyCtrlC" data-testid="keyCtrlC" data-keys="ctrl+c" aria-label="Ctrl+C (copy)">Ctrl+C</button>
+        <button type="button" id="keyCtrlV" data-testid="keyCtrlV" data-keys="ctrl+v" aria-label="Ctrl+V (paste)">Ctrl+V</button>
+        <button type="button" id="keyCtrlX" data-testid="keyCtrlX" data-keys="ctrl+x" aria-label="Ctrl+X (cut)">Ctrl+X</button>
+        <button type="button" id="keyCtrlZ" data-testid="keyCtrlZ" data-keys="ctrl+z" aria-label="Ctrl+Z (undo)">Ctrl+Z</button>
+        <button type="button" id="keyCtrlS" data-testid="keyCtrlS" data-keys="ctrl+s" aria-label="Ctrl+S (save)">Ctrl+S</button>
+        <button type="button" id="keyAltTab" data-testid="keyAltTab" data-keys="alt+tab" aria-label="Alt+Tab (switch to the previous window)">Alt+Tab</button>
+        <button type="button" id="keyAltF4" data-testid="keyAltF4" data-keys="alt+f4" aria-label="Alt+F4 (close the window)">Alt+F4</button>
+        <button type="button" id="keyWinR" data-testid="keyWinR" data-keys="win+r" aria-label="Win+R (Run dialog)">Win+R</button>
+        <button type="button" id="keyWinD" data-testid="keyWinD" data-keys="win+d" aria-label="Win+D (show the desktop)">Win+D</button>
+        <button type="button" id="keyCtrlAltDel" data-testid="keyCtrlAltDel" data-keys="ctrl+alt+delete" aria-label="Ctrl+Alt+Del (security screen)">Ctrl+Alt+Del</button>
+        <button type="button" id="keyCtrlShiftEsc" data-testid="keyCtrlShiftEsc" data-keys="ctrl+shift+esc" aria-label="Ctrl+Shift+Esc (Task Manager)">Ctrl+Shift+Esc</button>
+        <button type="button" id="keyF5" data-testid="keyF5" data-keys="f5" aria-label="F5 (refresh)">F5</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="scrollHeading">
+      <h2 id="scrollHeading">Scroll</h2>
+      <div class="row">
+        <div class="field">
+          <label for="scrollAmount">Notches (1 to 50)</label>
+          <input type="number" id="scrollAmount" data-testid="scrollAmount" min="1" max="50" step="1" value="3" inputmode="numeric" autocomplete="off">
+        </div>
+        <button type="button" id="doScrollUp" data-testid="doScrollUp">Scroll up</button>
+        <button type="button" id="doScrollDown" data-testid="doScrollDown">Scroll down</button>
+      </div>
+      <p class="hint">Scrolls at X/Y from "Click and move" when both are filled, otherwise where the pointer already is. The mouse wheel over the picture scrolls too.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="dragHeading">
+      <h2 id="dragHeading">Drag</h2>
+      <div class="row">
+        <div class="field">
+          <label for="dragX1">From X (%)</label>
+          <input type="number" id="dragX1" data-testid="dragX1" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dragY1">From Y (%)</label>
+          <input type="number" id="dragY1" data-testid="dragY1" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dragX2">To X (%)</label>
+          <input type="number" id="dragX2" data-testid="dragX2" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dragY2">To Y (%)</label>
+          <input type="number" id="dragY2" data-testid="dragY2" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <div class="buttons">
+        <button type="button" id="doDrag" data-testid="doDrag">Drag</button>
+      </div>
+      <p class="hint">Holds the left button from the first point to the second. Pressing on the picture and moving more than a few pixels before releasing does a drag and fills these fields.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="passHeading">
+      <h2 id="passHeading">Keyboard passthrough</h2>
+      <div class="field">
+        <label for="passthrough">Keyboard passthrough: focus this box, then press keys; each key press goes to the remote PC</label>
+        <textarea id="passthrough" data-testid="passthrough" rows="2" spellcheck="false" autocomplete="off" aria-describedby="passthroughHint passthroughSent"></textarea>
+      </div>
+      <p class="hint" id="passthroughHint">Letters and other text are sent as typing (with the layout chosen under "Type text"); Enter, arrows and shortcuts such as Ctrl+C are sent as key presses. The box stays empty. Shift+Tab leaves the box.</p>
+      <p class="readout" id="passthroughSent" data-testid="passthroughSent" aria-live="off">Nothing sent from the passthrough yet.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="controlHeading">
+      <h2 id="controlHeading">Control and safety</h2>
+      <div class="buttons">
+        <button type="button" id="doRelease" data-testid="doRelease">Release all keys and buttons</button>
+        <button type="button" id="pauseBtn" data-testid="pauseBtn">Pause agent</button>
+        <button type="button" id="resumeBtn" data-testid="resumeBtn">Resume agent</button>
+      </div>
+      <p class="hint">Pause stops every agent action until Resume; actions sent while paused fail with "paused".</p>
+      <fieldset class="danger-zone">
+        <legend>Emergency stop</legend>
+        <p class="hint">Releases everything and locks the ESP32 keyboard/mouse bridge. It stays locked until a person presses the ESP32's reset button. Use it only if something is going wrong.</p>
+        <label class="check" for="stopArm"><input type="checkbox" id="stopArm" data-testid="stopArm">I understand: the ESP32 locks until someone resets it</label>
+        <div class="buttons">
+          <button type="button" class="danger" id="doStop" data-testid="doStop" disabled>Emergency stop</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <p class="version">LocalKVM Agent <span id="versionText"></span></p>
+  </section>
+</main>
+</body>
+</html>
