@@ -36,10 +36,10 @@ I've been building robots since 2018. For Pocket Agent I designed the hardware, 
 
 <img src="docs/media/pocket-hardware.jpg" align="right" width="300" alt="The yellow and black Pocket with its two nodes, each showing the glasses-shaped eyes on its screen.">
 
-Pocket Agent comes with two small yellow nodes. Each one is an ESP32-C3 SuperMini with a 1.3-inch OLED screen, a button and its own battery.
+Pocket Agent comes with two small yellow nodes. They do real work, and each one is an ESP32-C3 SuperMini with a 1.3-inch OLED screen, a button and its own battery.
 
-- **The eyes node** sits on the PC that Pocket Agent controls. While the agent works, it shows a pair of animated eyes. Anyone walking past sees the eyes, sees the cursor moving on its own and knows something is using the computer. It's a funny, humble way of saying that someone is at the controls.
-- **The companion node** works as a Bluetooth keyboard, so Pocket Agent can type on a phone as well as on a PC.
+- **The iOS companion node** gives Pocket Agent a way into your iPhone. When a task needs something only your phone has, like a two-factor code or a detail stored in an app, the agent can get it through this node and carry on.
+- **The servo node** sits next to the PC and shows in real time what Pocket Agent is doing, with a pair of animated eyes on top. Anyone walking past sees the eyes, sees the cursor moving on its own and knows someone is at the controls. On my desk it also has a small servo arm that presses the PC's power button, so the agent can turn the PC on by itself.
 
 The nodes' firmware isn't in this repo yet. It lives in a separate repo for now.
 
