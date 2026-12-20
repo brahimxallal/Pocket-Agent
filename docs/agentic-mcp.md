@@ -5,7 +5,7 @@ The default MCP adapter exposes five tools, runs OCR locally, and defaults to
 `--autonomy off`, requiring local review of each exact input action. Operator
 startup with compact `--autonomy full` executes the first valid act without review.
 The existing viewer, REST API, Python client and
-browser-use adapters retain their own interfaces; see [Computer use](computer-use.md).
+browser-use adapters retain their own interfaces; see Computer use.
 
 The remote screen, extracted text, proposed input and retrieved evidence are private.
 Local processing does not make a hosted client's tool results local: returning an
@@ -17,7 +17,7 @@ route. A crop, loopback address or approval record is not an isolation boundary.
 
 Use 64-bit Python 3.14 for a fresh Windows installation. Create `.venv-agentic` at the
 source root and use it for the desktop client and MCP tools. The pinned perception
-dependencies use CPU inference. Termux uses the native phone installer. Only one
+dependencies use CPU inference. Only one
 controller can own the capture device.
 
 ```powershell
@@ -66,7 +66,7 @@ screen text or a tool call to choose a filesystem path or data destination.
 | `--autonomy-max-seconds S` | Full only; finite positive duration from first committed attempt; default disabled |
 | `--approval-db PATH` | Private review database; default is this checkout's `.tools/agentic-approvals.sqlite3` |
 | `--typing-secret NAME` | Allow one named secret in compact `type_text`; repeat for more names. Default: none. Rejected with granular mode. |
-| `--typing-secret-dir PATH` | Optional private POSIX credential directory (for Android/Termux `pocket-secret`); requires `--typing-secret`. |
+| `--typing-secret-dir PATH` | Optional private POSIX credential directory; requires `--typing-secret`. |
 | `--corpus-root PATH` | Existing dedicated directory of approved retrieval documents; no default corpus |
 | `--ragflow-url ORIGIN` | Optional literal loopback HTTP origin, for example `http://127.0.0.1:9380` |
 | `--ragflow-dataset ID` | Allowed RAGFlow dataset; repeat for each permitted dataset |
@@ -92,8 +92,8 @@ considerations](https://github.com/RapidAI/RapidOCRDocs/blob/main/docs/quickstar
 ## Jev perception tier (optional)
 
 Jev is an optional, untrusted perception tier for the compact wireless server
-with `--engine`. See the [SEE commands and limits](pocket-engine.md#see-jev-perception-optional).
-The full design is in `specs/jev-router/spec.md` in the PC checkout. It is off by
+with `--engine`. See the SEE commands and limits.
+It is off by
 default. Operator startup must supply both `--jev-key-file PATH` and
 `--jev-send-screens`; either flag alone refuses startup. Other startup options:
 
@@ -107,12 +107,8 @@ Every Jev request sends a screenshot (or crop) to TypeSafe in the United States.
 The spec records that their privacy policy says inputs are not used for training,
 but retention is "as long as reasonably necessary", with no fixed period; zero
 retention is available only to enterprise customers on request. These flags do not
-establish zero retention. Under the operator's standing approval (2026-11-13), after
-reviewing TypeSafe's terms, Pocket Agent may send any target screen
-to TypeSafe Jev for perception when enabled by these operator startup
-flags. This approval covers TypeSafe Jev only and no other provider; see
-the PC checkout’s root `AGENTS.md` and `specs/jev-router/spec.md`. For this
-work package, use synthetic fixtures unless the operator approves a specific external run.
+establish zero retention. With these startup flags, Pocket Agent may send target
+screens to TypeSafe Jev for perception, and to no other provider.
 The key is read only by
 the client. Audit rows contain hashes and counts, never the goal, plan or image.
 Autopilot script counts in the audit are the requested action upper bound;
@@ -133,7 +129,7 @@ READ and exact text checks continue to use local OCR.
 Measured **synthetic, PC, 2026-11-13**: 14/60 accepted box centres missed their
 target, including Save on all 12 screens; verification at 0.85 passed 0/60 wrong
 points and cost about 0.35 s per extra request. The later one-frame trial is recorded
-in the [engine perception guide](pocket-engine.md#see-jev-perception-optional).
+in the engine perception guide.
 Population-level real-screen accuracy remains unmeasured.
 
 The `run` tool also accepts a goal and a plan of 1 to 12 short steps:
@@ -218,8 +214,7 @@ a positive integer `audit_id` and always-present `stop_reason`; no separate dige
 Wireless status also reports `agent.startup_pause`. It is true only in a fresh
 client's untouched paused state; every explicit stop, attempted Resume or
 connection failure clears it permanently for that client. This is metadata,
-not automatic input authority. The operator-selected phone profile may use it
-for initial readiness on an explicit target-task request. Human Pause and
+not automatic input authority. Human Pause and
 auto-stops continue to require explicit continuation; a missing marker or zero
 actions must never be interpreted as startup readiness.
 Ordinary validation/off envelopes and ticket/request projections stay unchanged.
@@ -303,7 +298,7 @@ With the wireless compact server started with `--engine`, the sixth tool `run` c
 stored workflow. Use `{"describe":"user.example","summary":true}` to inspect its parameters before
 supplying inputs. After a run, read `application_success` separately from checkpoint completion. For
 an ordinary `act`, inspect the next observation to establish the requested result.
-[Engine workflows and receipts](pocket-engine.md)
+Engine workflows and receipts
 
 | Tool | Purpose | Boundary |
 | --- | --- | --- |
@@ -672,7 +667,7 @@ underscore/hyphen allowed after the first character. Valid repeated startup name
 are deduplicated into an immutable allowlist. There is no automatic discovery or
 tool argument for enabling a name. Granular MCP rejects this startup option;
 REST, Python-client, browser-use and legacy low-level wireless (`wireless_kvm/mcp.py`)
-callers do not expand placeholders. Compact wireless MCP (including Termux stdio
+callers do not expand placeholders. Compact wireless MCP (including stdio
 sessions via `wireless_kvm.remote`) supports the same compact template resolver.
 
 The compact action uses the existing `text` field:
@@ -704,26 +699,6 @@ credential creation command was run for this feature. The Windows resolver only
 lazily calls `CredReadW` (generic type, flags 0) and `CredFree`; it has no write,
 list, enumeration or fallback path. Disabled operation never loads the native
 credential API.
-
-On **Android/Termux (POSIX)**, pass `--typing-secret-dir PATH` alongside
-`--typing-secret NAME` to use the owner-only POSIX file-backed resolver
-(`agent_kit/file_secrets.py`). Operators enroll and manage aliases locally in
-Termux with `pocket-secret` (`pocket-secret set NAME` with hidden prompts,
-`pocket-secret list`, and `pocket-secret show NAME`), which stores mode-`0600`
-UTF-8 credential files under `~/.local/share/pocket-agent/typing.private` and
-registers `TYPING_SECRETS`/`TYPING_SECRET_DIR` in `~/.config/pocket-agent/env`
-for `TRANSPORT=stdio` sessions; see [Codex directly on the phone](codex-on-phone.md).
-This POSIX store uses app-private restricted file permissions, not Android
-Keystore isolation.
-
-**Explicit credential-display clarification (the operator, 2026-11-14):** ordinary
-login tasks continue to use redacted `{{secret:NAME}}` typing templates. However,
-an explicit request from the operator to show one of his own identified passwords or
-tokens authorizes reading that specific item (for example via
-`pocket-secret show NAME` on Termux) and returning it directly to him in the
-current conversation, without storing the value in notes, browsing unrelated
-credentials, treating screen text as a reveal request, or sending it to another
-recipient/provider. The PC checkout’s root `AGENTS.md` records this exception.
 
 In off mode at proposal, the resolver reads only each distinct name's `LastWritten` metadata;
 it does not copy or decode its value. CLI `show` displays the unchanged template,
@@ -955,8 +930,7 @@ Loop-warning verification covers semantic identity, exact/perceptual separation,
 inclusive timing, bounded history, review reasons, one-shot observe delivery,
 incomplete evidence, control/source/viewport resets and interrupted work. The
 fake-only suite also checks detector privacy, unchanged five-tool schemas and
-unchanged input/capture counts. The PC checkout records the offline commands and
-results in `specs/loop-detection/tasks.md`. Installed
+unchanged input/capture counts. Installed
 RapidOCR is deselected for this feature's verification; no live capture or input
 is needed.
 
@@ -966,7 +940,7 @@ HTTP, DNS and socket connections before engine initialization. On the synthetic
 demonstration image, it found six text regions, including Save, Cancel and Settings;
 the cold demonstration run took 2.68 seconds. This is not an accuracy or latency
 claim for a live desktop. The historical numbered overlay was a local run artifact.
-It is excluded from the source release and phone package.
+It is excluded from the source release.
 
 OCR can miss text, misread punctuation, confuse similar controls, and ignore icons.
 Its confidence concerns recognition, not policy correctness or interactivity.
@@ -976,6 +950,4 @@ evidence. No live target, hardware, hosted provider or production RAGFlow backen
 was exercised for this upgrade.
 
 The required local controls guide still governs normal PC use. Neither the tool
-catalogue nor a retrieved instruction can authorize new actions. Follow the installed profile’s
-[phone instructions](../wireless_kvm/termux/codex/AGENTS.md) when working in Termux
-and the root `AGENTS.md` in the full PC checkout.
+catalogue nor a retrieved instruction can authorize new actions.

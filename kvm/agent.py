@@ -1,4 +1,4 @@
-"""Agent service: the brain behind /api/agent/v1 (see docs/plan/tech_doc.md).
+"""Agent service: the brain behind /api/agent/v1 (see docs/agent-api.md).
 
 - The agent token: a long random secret in the file "agent-token" next to config.json. It opens
   the agent endpoints only (never settings, the command map or quit).

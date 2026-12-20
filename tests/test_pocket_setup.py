@@ -341,11 +341,11 @@ def test_each_failure_is_one_sentence_and_non_zero(tmp_path, runner_options, mes
     assert len(stopped) == 1 and message in stopped[0]
 
 
-def test_termux_points_to_its_own_installer(tmp_path):
+def test_termux_is_refused(tmp_path):
     lines = []
     code = ps.main(["--yes"], root=tmp_path, environ={"PREFIX": "/data/data/com.termux/files/usr"},
                    run_command=FakeRunner([]), out=lines.append)
-    assert code == 1 and "wireless_kvm/termux/install.sh" in lines[0]
+    assert code == 1 and "Android is not supported" in lines[0]
 
 
 def test_wrappers_start_the_module():

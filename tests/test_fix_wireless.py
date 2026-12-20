@@ -1,10 +1,8 @@
-"""Regression tests for wireless_kvm, agent_kit.wireless_client, and Termux scripts.
+"""Regression tests for wireless_kvm, agent_kit.wireless_client and the wireless helpers.
 
 All tests use synthetic fixtures, fake devices, and isolated temporary directories.
 """
 
-import base64
-import importlib.util
 import io
 import json
 import math
@@ -15,7 +13,6 @@ import ssl
 import stat
 import subprocess
 import sys
-import tarfile
 import threading
 import time
 from types import SimpleNamespace
@@ -23,17 +20,15 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from agent_kit import file_secrets as files
 from agent_kit.kvm_client import LocalKVMError
 from agent_kit.wireless_client import WirelessAgentClient, _stale_diagnostics
-from test_file_secrets import SyntheticPOSIX
 from test_wireless import FakeDevice, capable_bridge, command_bodies
 from test_wireless_agent import ScreenDevice
 from test_wireless_sequence import FakeConnection, connected, transport_device
 from wireless_fake_v3 import FakeDeviceV3
 from wireless_kvm import bridge as bridge_mod
 from wireless_kvm import d7_hd_trial, jev_eval, measure, offline_runtime, ota_upload
-from wireless_kvm import phone_bundle, phone_codex, phone_secrets, provision, remote, video_mode
+from wireless_kvm import provision, remote, video_mode
 from wireless_kvm.bridge import Bridge, Device, FrameError
 from wireless_kvm.mcp import serve as mcp_serve
 from wireless_kvm.timeline import Compiler
@@ -55,83 +50,13 @@ def _posix_shell():
     pytest.skip("POSIX shell unavailable")
 
 
-def _load_phoneuse_client(monkeypatch):
-    scripts = ROOT / "wireless_kvm/termux/codex/skills/phone-use/scripts"
-    monkeypatch.syspath_prepend(str(scripts))
-    spec = importlib.util.spec_from_file_location("phoneuse_client_fix_test", scripts / "phoneuse_client.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 # --- Group 1: C3 / C4 Phone Codex & Secrets ---
 
 
-def test_phone_codex_alphanumeric_env_keys_and_atomic_0600_replace(tmp_path, monkeypatch):
-    home = tmp_path / "home"
-    env_bytes = (
-        b"TRANSPORT=stdio\nURL=https://192.0.2.1\nBIND_ROUTE=127.0.0.1\n"
-        b"LAYOUT=fr\nD7_MODE=1\nV3_FLAG=0\n"
-    )
-    updated = phone_codex._settings(env_bytes, home).decode("utf-8")
-    assert "D7_MODE=1\n" in updated and "V3_FLAG=0\n" in updated
-    with pytest.raises(ValueError):
-        phone_codex._settings(b"1BAD=1\nTRANSPORT=stdio\nURL=https://192.0.2.1\nBIND_ROUTE=127.0.0.1\nLAYOUT=fr\n", home)
-
-    opens = []
-    real_open = os.open
-
-    def spy_open(path, flags, mode=0o777, *args, **kwargs):
-        opens.append((Path(path), flags, mode))
-        return real_open(path, flags, mode, *args, **kwargs)
-
-    monkeypatch.setattr(phone_codex.os, "open", spy_open)
-    target = tmp_path / "nested/secret.toml"
-    phone_codex._replace(target, b"synthetic", 0o600)
-    assert target.read_bytes() == b"synthetic"
-    assert len(opens) == 1
-    _, flags, mode = opens[0]
-    assert mode == 0o600 and (flags & os.O_CREAT) and (flags & os.O_EXCL)
 
 
-def test_phone_secrets_dir_lock_and_bounded_backup_retention(tmp_path, monkeypatch):
-    # 1. Verify _dir_lock calls flock LOCK_EX -> LOCK_UN (even on error) when real os + fcntl present.
-    events = []
-    fake_fcntl = SimpleNamespace(
-        LOCK_EX=2, LOCK_UN=8,
-        flock=lambda fd, op: events.append((fd, op)),
-    )
-    monkeypatch.setattr(phone_secrets, "_fcntl", fake_fcntl)
-    monkeypatch.setattr(files, "_os", os)
-    with phone_secrets._dir_lock(77):
-        assert events == [(77, 2)]
-    assert events == [(77, 2), (77, 8)]
-
-    events.clear()
-    with pytest.raises(RuntimeError):
-        with phone_secrets._dir_lock(88):
-            raise RuntimeError("boom")
-    assert events == [(88, 2), (88, 8)]
-
-    # 2. Verify _enroll bounds .env-before-typing-*.bak retention to _MAX_BACKUPS.
-    fake = SyntheticPOSIX()
-    monkeypatch.setattr(files, "_os", fake)
-    monkeypatch.setattr(files, "_POSIX", True)
-    home = tmp_path / "home"
-    settings = home / ".config/pocket-agent/env"
-    settings.parent.mkdir(parents=True)
-    settings.write_bytes(b"TRANSPORT=stdio\nLAYOUT=fr\n")
-    unrelated = settings.parent / "keep-me.bak"
-    unrelated.write_bytes(b"operator-owned")
-    for idx in range(phone_secrets._MAX_BACKUPS + 3):
-        phone_secrets._enroll(home, f"alias{idx}", f"synthetic-val-{idx}")
-        # Ensure deterministic distinct mtime ordering across fast Windows filesystems.
-        for b_idx, backup in enumerate(sorted(settings.parent.glob(".env-before-typing-*.bak"))):
-            t = 1_700_000_000 + idx * 100 + b_idx
-            os.utime(backup, (t, t))
-    backups = list(settings.parent.glob(".env-before-typing-*.bak"))
-    assert len(backups) == phone_secrets._MAX_BACKUPS
-    assert unrelated.read_bytes() == b"operator-owned"
 
 
 # --- Group 2: H21 / H22 / MED-11..13 Bridge & WirelessAgentClient ---
@@ -485,36 +410,6 @@ def test_provision_c_string_escaping_private_write_and_ca_extension(tmp_path, mo
         assert "CA:TRUE" in info and "192.0.2.55" in info
 
 
-def test_phone_bundle_denylist_binary_preservation_modes_and_atomic_write(tmp_path):
-    src = tmp_path / "src"
-    for rel in (
-        "agent_kit/__init__.py", "wireless_kvm/termux/install.sh",
-        "wireless_kvm/termux/service/run", "wireless_kvm/termux/service/down",
-        "wireless_kvm/termux/boot/00-pocket-agent",
-        "wireless_kvm/termux/codex/skills/phone-use/LICENSE",
-    ):
-        p = src / rel
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(b"line1\r\nline2\r\n")
-    binary = src / "wireless_kvm/termux/sample.bin"
-    binary.write_bytes(b"\x00\r\n\xff\r\n")
-    for denied in ("jev.env", "pw.secret", "old.bak", "dev.crt", "id.p12", ".phoneuse.json"):
-        (src / "wireless_kvm/termux" / denied).write_bytes(b"secret-never-packed")
-
-    out = tmp_path / "bundle.tar.gz"
-    phone_bundle.build_bundle(out, root=src)
-    with tarfile.open(out, "r:gz") as arc:
-        items = {m.name: (m, arc.extractfile(m).read()) for m in arc.getmembers()}
-    for denied in ("jev.env", "pw.secret", "old.bak", "dev.crt", "id.p12", ".phoneuse.json"):
-        assert f"pocket-agent/wireless_kvm/termux/{denied}" not in items
-    assert items["pocket-agent/wireless_kvm/termux/sample.bin"][1] == b"\x00\r\n\xff\r\n"
-    assert items["pocket-agent/wireless_kvm/termux/install.sh"][1] == b"line1\nline2\n"
-    assert items["pocket-agent/wireless_kvm/termux/install.sh"][0].mode == 0o755
-    assert items["pocket-agent/wireless_kvm/termux/service/run"][0].mode == 0o755
-    assert items["pocket-agent/wireless_kvm/termux/boot/00-pocket-agent"][0].mode == 0o755
-    assert items["pocket-agent/wireless_kvm/termux/service/down"][0].mode == 0o644
-    assert items["pocket-agent/wireless_kvm/termux/codex/skills/phone-use/LICENSE"][0].mode == 0o644
-    assert not list(tmp_path.glob(".pocket-bundle-*.tmp"))
 
 
 def test_jev_eval_rejects_absolute_traversal_symlink_and_oversized_images(tmp_path, monkeypatch):
@@ -601,205 +496,19 @@ def test_remote_new_token_hardening_and_reserved_extra_flags(tmp_path, monkeypat
 # --- Group 4: H24 Vendored phone-use ---
 
 
-def test_phoneuse_clears_unverified_tls_pin_and_preserves_verified_pin(tmp_path, monkeypatch):
-    mod = _load_phoneuse_client(monkeypatch)
-    reg = tmp_path / "phoneuse.json"
-    conn = mod.Connection(reg)
-    pin = "a" * 64
-
-    # 1. Unverified pairing (no token / tls_pin_verified) -> _forget_pairing clears tls_pin!
-    conn._update("dev1", url="https://192.0.2.10:8443", tls_pin=pin, pending={"pairing_id": "p1"})
-    conn._forget_pairing("dev1")
-    saved = conn.config["devices"]["dev1"]
-    assert "tls_pin" not in saved and "pending" not in saved
-
-    # 2. Failed /pair/request in connect() clears unverified tls_pin persisted during bootstrap!
-    monkeypatch.setattr(mod, "identify", lambda addr, tls_pin=None: {
-        "device_id": "dev2", "service_instance_id": "inst-1", "tls_pin": "b" * 64,
-    })
-    monkeypatch.setattr(mod, "post", lambda *a, **k: (_ for _ in ()).throw(
-        mod.BridgeError("PAIRING_DENIED", "denied", "dev2", action_executed=False)
-    ))
-    with pytest.raises(mod.BridgeError):
-        conn.connect("https://192.0.2.11:8443")
-    assert "tls_pin" not in conn.config["devices"]["dev2"]
-
-    # 3. Verified pairing (has token / tls_pin_verified) -> 401 revocation preserves verified tls_pin!
-    conn._update("dev3", url="https://192.0.2.12:8443", tls_pin="c" * 64,
-                 token="tok", client_id="cid", tls_pin_verified=True)
-    conn._forget_pairing("dev3")
-    saved3 = conn.config["devices"]["dev3"]
-    assert "token" not in saved3 and saved3.get("tls_pin") == "c" * 64
 
 
-def test_phoneuse_save_screenshot_rejects_sdcard_and_symlinks(tmp_path, monkeypatch):
-    mod = _load_phoneuse_client(monkeypatch)
-    payload_b64 = base64.b64encode(b"\xff\xd8synthetic\xff\xd9").decode("ascii")
-
-    def sample():
-        return {"captured_at_ms": 1, "screenshot": {"available": True, "data_base64": payload_b64}}
-
-    for bad_path in ("/sdcard/leak.jpg", "/storage/emulated/0/leak.jpg",
-                     str(tmp_path / "storage/shared/leak.jpg")):
-        val = sample()
-        mod.save_screenshot(val, bad_path)
-        assert "screenshot_output_error" in val
-        assert "saved_path" not in val["screenshot"]
-
-    # Symlink target refused.
-    real_target = tmp_path / "outside.jpg"
-    link = tmp_path / "link.jpg"
-    try:
-        link.symlink_to(real_target)
-    except OSError:
-        link = None
-    if link is not None:
-        val = sample()
-        mod.save_screenshot(val, link)
-        assert "screenshot_output_error" in val and not real_target.exists()
-
-    # Private non-symlink target succeeds.
-    ok_path = tmp_path / "private" / "ok.jpg"
-    val = sample()
-    mod.save_screenshot(val, ok_path)
-    assert "screenshot_output_error" not in val
-    assert ok_path.read_bytes() == b"\xff\xd8synthetic\xff\xd9"
 
 
-def test_phoneuse_stdio_rejects_nan_and_invalid_tool_argument_types(tmp_path, monkeypatch, capsys):
-    mod = _load_phoneuse_client(monkeypatch)
-    conn = mod.Connection(tmp_path / "reg.json")
-    lines = [
-        '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"phoneuse_list_devices","arguments":{"x":NaN}}}\n',
-        json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
-                    "params": {"name": "phoneuse_list_devices", "arguments": {"refresh": "false"}}}) + "\n",
-        json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
-                    "params": {"name": "phoneuse_batch", "arguments": {"calls": [], "summary_only": "true"}}}) + "\n",
-        json.dumps({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
-                    "params": {"name": "phoneuse_connect", "arguments": {"confirm_pairing": 1}}}) + "\n",
-        json.dumps({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
-                    "params": {"name": "phoneuse_call", "arguments": {"device_id": "d1", "tool": 123}}}) + "\n",
-    ]
-    monkeypatch.setattr(mod.sys, "stdin", io.StringIO("".join(lines)))
-    mod.bridge(conn)
-    replies = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
-    by_id = {r["id"]: r for r in replies}
-    assert by_id[None]["error"]["code"] == -32700
-    for req_id in (2, 3, 4, 5):
-        res = by_id[req_id]["result"]
-        assert res["isError"] is True
-        body = json.loads(res["content"][0]["text"])
-        assert body["error"]["code"] == "INVALID_ARGUMENT"
-        assert body["action_executed"] is False
 
 
-def test_phoneuse_zh_readme_matches_pocket_restrictions():
-    readme = (ROOT / "wireless_kvm/termux/codex/skills/phone-use/README.zh-CN.md").read_text(encoding="utf-8")
-    assert "/skills/phone-use.zip" not in readme
-    assert "/skills/manifest.json" not in readme
-    assert "ADB" in readme and "/sdcard" in readme
 
 
 # --- Group 5: MED-15..20 Termux shell & helper scripts ---
 
 
-def test_pocket_agent_shell_hardening(tmp_path):
-    shell = _posix_shell()
-    root = tmp_path / "project"
-    script = root / "wireless_kvm/termux/pocket-agent.sh"
-    script.parent.mkdir(parents=True)
-    script.write_bytes((ROOT / "wireless_kvm/termux/pocket-agent.sh").read_bytes().replace(b"\r\n", b"\n"))
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    wake_log = tmp_path / "wake.log"
-    stub_shell = "/bin/sh" if os.name == "nt" else shell
-    (bin_dir / "termux-wake-lock").write_bytes(
-        f"#!{stub_shell}\nprintf 'locked\\n' >> \"{wake_log.as_posix()}\"\nexit 0\n".encode("utf-8")
-    )
-    (bin_dir / "termux-wake-lock").chmod(0o700)
-    (bin_dir / "termux-wake-unlock").write_bytes(f"#!{stub_shell}\nexit 0\n".encode("utf-8"))
-    (bin_dir / "termux-wake-unlock").chmod(0o700)
-    (bin_dir / "python").write_bytes(f"#!{stub_shell}\nprintf '%s\\n' \"$@\"\n".encode("utf-8"))
-    (bin_dir / "python").chmod(0o700)
-    cfg = tmp_path / ".config/pocket-agent/env"
-    cfg.parent.mkdir(parents=True)
-
-    def run_sh(raw_bytes, extra_env=None):
-        wake_log.unlink(missing_ok=True)
-        cfg.unlink(missing_ok=True)
-        cfg.write_bytes(raw_bytes)
-        env = {**os.environ, "HOME": tmp_path.as_posix(),
-               "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"],
-               "CDPATH": str(tmp_path)}
-        if extra_env:
-            env.update(extra_env)
-        return subprocess.run([shell, str(script)], cwd=tmp_path, capture_output=True, text=True, timeout=10, env=env)
-
-    # 1. CRLF env + TRANSPORT=stdio without BIND_ROUTE succeeds and does NOT take wake-lock.
-    r1 = run_sh(b"TRANSPORT=stdio\r\nLAYOUT=fr\r\nURL=https://[::1]:8443\r\n")
-    assert r1.returncode == 0, r1.stderr
-    assert "--stdio" in r1.stdout.splitlines()
-    assert not wake_log.exists()
-
-    # 2. IPv6 without port succeeds.
-    r2 = run_sh(b"TRANSPORT=stdio\nLAYOUT=us\nURL=https://[::1]\n")
-    assert r2.returncode == 0, r2.stderr
-
-    # 3. Invalid URL ports (0, 65536, IPv6 >65535) refused before wake-lock.
-    for bad_url in ("https://192.0.2.1:0", "https://192.0.2.1:65536", "https://[::1]:70000"):
-        r = run_sh(f"TRANSPORT=http\nBIND_ROUTE=127.0.0.1\nLAYOUT=us\nURL={bad_url}\n".encode())
-        assert r.returncode == 2 and not wake_log.exists()
-
-    # 4. '..' traversal in capability dirs and JEV_KEY_FILE refused before wake-lock.
-    for bad in ("WORKFLOW_SAVE_DIR=/synthetic/../etc\n", "CORPUS_ROOT=/synthetic/..\n",
-                "JEV_KEY_FILE=/synthetic/../jev.env\nJEV_SEND_SCREENS=1\n"):
-        r = run_sh(f"TRANSPORT=http\nBIND_ROUTE=127.0.0.1\nLAYOUT=us\nURL=https://192.0.2.1\n{bad}".encode())
-        assert r.returncode == 2 and not wake_log.exists()
-
-    # 5. Valid HTTP mode takes wake-lock AFTER validation.
-    r_http = run_sh(b"TRANSPORT=http\nBIND_ROUTE=127.0.0.1\nLAYOUT=us\nURL=https://192.0.2.1\n")
-    assert r_http.returncode == 0, r_http.stderr
-    assert wake_log.read_text().strip() == "locked"
-
-    # 6. Symlink env refused (if OS supports symlinks).
-    real_env = tmp_path / "real-env"
-    real_env.write_bytes(b"TRANSPORT=stdio\nLAYOUT=us\nURL=https://192.0.2.1\n")
-    cfg.unlink()
-    try:
-        cfg.symlink_to(real_env)
-    except OSError:
-        pass
-    else:
-        env = {**os.environ, "HOME": tmp_path.as_posix(),
-               "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"]}
-        r_sym = subprocess.run([shell, str(script)], cwd=tmp_path, capture_output=True, text=True, timeout=10, env=env)
-        assert r_sym.returncode == 2 and "symlink" in r_sym.stderr
 
 
-def test_service_run_exits_cleanly_on_stdio_and_scripts_clear_cdpath(tmp_path):
-    shell = _posix_shell()
-    cfg = tmp_path / ".config/pocket-agent/env"
-    cfg.parent.mkdir(parents=True)
-    cfg.write_bytes(b"TRANSPORT=stdio\r\nLAYOUT=fr\r\nURL=https://192.0.2.1\r\n")
-    svc_run = tmp_path / "run"
-    svc_run.write_bytes((ROOT / "wireless_kvm/termux/service/run").read_bytes().replace(b"\r\n", b"\n"))
-    result = subprocess.run(
-        [shell, str(svc_run)], cwd=tmp_path, capture_output=True, text=True, timeout=10,
-        env={**os.environ, "HOME": tmp_path.as_posix(), "CDPATH": str(tmp_path)},
-    )
-    assert result.returncode == 0
-    assert "TRANSPORT=stdio" in result.stdout
-
-    # Check CDPATH= and cd -- across shell helpers + chmod 700 in install.sh.
-    for rel in (
-        "wireless_kvm/termux/install.sh",
-        "wireless_kvm/termux/codex/pocket-offline.sh",
-        "wireless_kvm/termux/codex/pocket-local-model.sh",
-        "wireless_kvm/termux/codex/pocket-secret.sh",
-    ):
-        text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "CDPATH=" in text and "cd --" in text
-    assert 'chmod 700 "$HOME/.config/pocket-agent"' in (ROOT / "wireless_kvm/termux/install.sh").read_text(encoding="utf-8")
 
 
 def test_ota_upload_checks_safety_closes_sockets_and_sanitizes_output(monkeypatch, capsys):

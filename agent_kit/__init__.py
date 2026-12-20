@@ -5,7 +5,7 @@
 - ``mcp_server``: MCP stdio entrypoint; compact OCR/approval tools by default.
 - ``agentic_server``: five-tool interface with local perception and retrieval.
 
-See AGENTS.md in the repository root.
+See README.md in the repository root.
 """
 
 from .kvm_client import LocalKVMClient, LocalKVMError, Screenshot

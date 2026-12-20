@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-# Optional Tailscale endpoint (envs esp32s3_capture_tailnet*, specs/pocket-tailnet).
+# Optional Tailscale endpoint (envs esp32s3_capture_tailnet*).
 # Only -DWK_TAILNET=1 adds the GPL-3.0-only MicroLink components and their
 # SDK defaults; every other image is configured exactly as before.
 if(WK_TAILNET)

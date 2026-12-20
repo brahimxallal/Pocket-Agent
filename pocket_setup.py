@@ -585,8 +585,6 @@ def next_steps(system, perception, python):
     lines.append("  Firmware: '%s -B pocket_setup.py firmware' finds the attached boards and shows "
                  "the exact commands for them; it writes to a board only with --flash. By hand:" % py)
     lines.extend("    " + command for command in FIRMWARE_BUILDS)
-    lines.append("  Android phone controller: see docs/phone-controller.md "
-                 "(sh wireless_kvm/termux/install.sh in Termux).")
     return lines
 
 
@@ -673,8 +671,7 @@ class Setup:
 
     def main(self):
         if self.system == "termux":
-            raise SetupError("On Android, use the Termux installer instead: "
-                             "sh wireless_kvm/termux/install.sh (see docs/phone-controller.md).")
+            raise SetupError("Android is not supported. Run setup on a Windows, Linux or macOS computer.")
         perception = not self.args.no_perception
 
         self.step("Python")

@@ -1,5 +1,2 @@
 # Android and Linux execute these files directly from the checkout.
 *.sh text eol=lf
-wireless_kvm/termux/boot/00-pocket-agent text eol=lf
-wireless_kvm/termux/service/run text eol=lf
-wireless_kvm/termux/service/log/run text eol=lf

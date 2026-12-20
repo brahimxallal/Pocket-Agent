@@ -71,7 +71,7 @@ Use the [development commands](../README.md#tests) to install the pinned
 dependencies and run the full offline suite. Tests cover framing, authentication, fake-device faults,
 control reliability, observations and adapters. `tests\e2e_browser.py` drives the real window in
 Chrome with a fake camera and stand-in ESP32 (needs Playwright). See the
-[verification guide](computer-use.md#safe-verification-and-adoption-criteria) for UI checks.
+verification guide for UI checks.
 
 ## Files
 
@@ -83,7 +83,7 @@ Chrome with a fake camera and stand-in ESP32 (needs Playwright). See the
 
 ## Using LocalKVM Agent with AI agents
 
-Start with **[Computer use](computer-use.md)** for setup, the observation protocol,
+Start with **Computer use** for setup, the observation protocol,
 diagnostic, synthetic demo and privacy limitations. The core starts without a supervision setup
 step or periodic Resume requirement. Adapters bind actions to their observed image;
 legacy REST calls remain supported, with less protection when context fields are omitted.
@@ -108,8 +108,8 @@ default tool interface; older clients/tools require explicit compatibility optio
 
 The core retains local screenshot encoding, optional `observe: {}` on granular
 MCP/browser-use actions, and interruptible Windows input pacing. See the
-[capture measurements](verification-latency-20261103.md) and
-[input timing results and limits](verification-native-pacing-20261103.md).
+capture measurements and
+input timing results and limits.
 
 This copy, **LocalKVM Agent**, is a separate app from the original LocalKVM. It runs on port **8766** and is made for AI agents to operate the other PC:
 
@@ -120,4 +120,3 @@ This copy, **LocalKVM Agent**, is a separate app from the original LocalKVM. It 
 
 The remote screen and the text typed on it are private. An agent driven by a cloud LLM sends screenshots to that provider, so connect one only with the operator's explicit authorisation.
 
-See **[AGENTS.md](../AGENTS.md)** for the concise operator/agent contract and links to detailed guides.

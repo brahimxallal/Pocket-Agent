@@ -6,7 +6,7 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || exit 1
 
 case "${PREFIX:-}" in
     */com.termux/*)
-        echo "On Android, use the Termux installer instead: sh wireless_kvm/termux/install.sh (see docs/phone-controller.md)."
+        echo "Android is not supported. Run setup on a Windows, Linux or macOS computer."
         exit 1 ;;
 esac
 

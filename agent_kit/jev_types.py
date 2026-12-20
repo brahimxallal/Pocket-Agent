@@ -1,4 +1,4 @@
-"""Shared contract for the optional Jev perception tier (spec: specs/jev-router).
+"""Shared contract for the optional Jev perception tier.
 
 Jev (TypeSafe System One) answers typed questions about one image: a choice
 among named options, a yes/no probability (noul) or one box. Its answers are

@@ -162,18 +162,6 @@ def test_unrelated_directory_entry_changes_do_not_invalidate_identity(store, mon
     assert resolver.resolve("demo").value == "invented-private-sentinel"
 
 
-@pytest.mark.skipif(os.name != "posix", reason="native POSIX/Termux acceptance")
-def test_native_owner_only_store_resolves_and_lists_without_fake_filesystem(tmp_path):
-    from wireless_kvm.phone_secrets import _aliases, _enroll
-    home = tmp_path / "synthetic-home"
-    settings = home / ".config/pocket-agent"
-    settings.mkdir(parents=True, mode=0o700)
-    (settings / "env").write_text("TRANSPORT=stdio\n")
-    (settings / "env").chmod(0o600)
-    _enroll(home, "native-test", "invented-value")
-    resolver = files.FileCredentialResolver(home / ".local/share/pocket-agent/typing.private")
-    assert resolver.resolve("native-test").value == "invented-value"
-    assert _aliases(home) == ["native-test"]
 
 
 def test_round_trip_metadata_only_binding_and_rotation(store, monkeypatch):

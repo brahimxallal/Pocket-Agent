@@ -3,8 +3,8 @@
 This extension lives in the existing LocalKVM-Agent project. The original viewer,
 REST/MCP adapters, HID firmware, command map and provisioned settings remain in
 place. The installed D7-specific profile defaults to 1920×1080 and delivered
-3.70 FPS in the final detailed-screen test. See the [D7 setup and hardware
-results](d7-hd-experiment.md). OTA, warm restart, physical typing, pointer movement
+3.70 FPS in the final detailed-screen test. See the D7 setup and hardware
+results. OTA, warm restart, physical typing, pointer movement
 and a right-click were verified on hardware. Development/testing used Windows
 and Python 3.12 for those historical measurements. Use the [current setup](../README.md#install) for a fresh checkout. Linux bridge startup still needs acceptance on the old PC.
 
@@ -13,7 +13,7 @@ and Python 3.12 for those historical measurements. Use the [current setup](../RE
 Start by identifying the installed capture profile and negotiated HID protocol. The D7 figures above
 apply to that measured assembly. For the unified host, use the protocol discovery and barrier
 contracts to interpret each device response before attributing a change to hardware.
-[Wireless protocol v3](wireless-protocol-v3.md)
+Wireless protocol v3
 
 ```text
 Target HDMI -> existing HDMI/USB capture -> S3 native USB HOST
@@ -105,7 +105,7 @@ rollback: physical recovery and a saved provisioned binary remain necessary.
 | S3 TX to Pro Micro RX | S3 GPIO2 → Pro Micro RXI / pin 0 |
 | Pro Micro TX to S3 RX | Pro Micro TXO / pin 1 → 1 kΩ → S3 GPIO1, with 2 kΩ from the GPIO1 junction to common GND |
 | Reference | Common GND |
-| UART | 38400 baud default (250000 baud negotiated on v3 fast Pro Micro builds; see [protocol v3](wireless-protocol-v3.md)), 8 data bits, no parity, 1 stop bit |
+| UART | 38400 baud default (250000 baud negotiated on v3 fast Pro Micro builds; see protocol v3), 8 data bits, no parity, 1 stop bit |
 | Target USB | Pro Micro USB → target PC |
 | Capture USB | HDMI capture → S3 native OTG USB host port |
 | S3 emergency stop | BOOT/GPIO0; latched until S3 reset |
@@ -150,7 +150,7 @@ capture upload follows the recovery steps above.
 
 For the current Full HD D7 assembly, use
 `& .\firmware\esp32s3_capture\build.ps1 -Provisioned -D7Trial -FastUsb`.
-This profile boots at 1920×1080. See [capture measurements](d7-hd-experiment.md).
+This profile boots at 1920×1080. See capture measurements.
 
 From LocalKVM-Agent on this Windows machine:
 
@@ -224,7 +224,7 @@ token is separate from the existing LocalKVM API token and ArduinoOTA password.
 ## MCP startup and restart
 
 For OCR targets, grounding, approvals/autonomy and retrieval on this wireless
-hardware, use the [unified compact agent](wireless-agent.md). The instructions
+hardware, use the unified compact agent. The instructions
 below describe the original low-level wireless MCP interface.
 
 The saved local Codex configuration already uses stdio for `localkvm-agent`.
@@ -307,8 +307,8 @@ Tools: `status`, `connect`, `screenshot`, `key`, `key_down`, `key_up`, `type_tex
   buttons and vertical scroll are supported; horizontal scroll and BIOS
   compatibility are not claimed/tested. For negotiated absolute pointer reports
   and 250000-baud batched timelines used by the unified compact wireless agent
-  and engine, see [unified wireless agent](wireless-agent.md) and
-  [protocol v3](wireless-protocol-v3.md).
+  and engine, see unified wireless agent and
+  protocol v3.
 
 Screenshot freshness uses frame ID plus boot generation. The S3 waits up to
 450 ms for a newer frame and rejects unavailable/old video. The bridge rejects
@@ -374,14 +374,14 @@ Use a synthetic test screen on the target for acceptance. Record:
 | No network listener | Blank provisioning disables it; Check builds are invalid; confirm device power and Wi-Fi locally |
 | Certificate error | Correct IP/SAN, system clock and device CA file; never disable validation |
 | 401 | Wrong private wireless token; the old LocalKVM API token is different |
-| Connect reports not ready | Crossed RX/TX, common GND, matching 8 MHz/16 MHz Pro Micro build, matching UART baud (38400 default, or 250000 on v3 fast builds; see [protocol v3](wireless-protocol-v3.md)) and target USB enumeration |
+| Connect reports not ready | Crossed RX/TX, common GND, matching 8 MHz/16 MHz Pro Micro build, matching UART baud (38400 default, or 250000 on v3 fast builds; see protocol v3) and target USB enumeration |
 | Control stopped after BOOT | Reset S3 physically when safe; reconnect explicitly |
 | 409 / unknown input outcome | Do not retry input; inspect the target and reconnect with a new control session |
 | No video / stream-open error | Capture power, USB full-speed compatibility, MJPEG availability and exact advertised resolution/FPS |
 | Stale/oversized frames | Reduce format/FPS or scene complexity; 512 KiB frame limit is intentional |
 | Repeated frames | Wait for a new capture; no cached frame is relabelled as fresh |
 | Wrong characters | Select the target OS layout explicitly; physical key names are not translated text |
-| Offset mouse | This low-level MCP profile (`wireless_kvm/mcp.py`) uses relative counts only; for absolute pointer targeting use the [unified wireless agent](wireless-agent.md) with [protocol v3](wireless-protocol-v3.md) negotiated `absolute_pointer` capability |
+| Offset mouse | This low-level MCP profile (`wireless_kvm/mcp.py`) uses relative counts only; for absolute pointer targeting use the unified wireless agent with protocol v3 negotiated `absolute_pointer` capability |
 | OTA failure | Control stays stopped until reboot; retain recovery image and check private diagnostics locally |
 | ESP-IDF whitespace error | Use the build helper, or a no-space path on Linux |
 

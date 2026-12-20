@@ -1,10 +1,7 @@
 """Offline runtime startup: synthetic model and fake executable only."""
 import hashlib
 import json
-import os
 from pathlib import Path
-import shutil
-import subprocess
 
 import pytest
 
@@ -80,26 +77,3 @@ def test_invalid_cli_arguments_never_echo_operator_data(module_name, capsys):
     assert out.err == ""
 
 
-@pytest.mark.parametrize("name", ["pocket-offline.sh", "pocket-local-model.sh"])
-def test_missing_bundle_wrapper_has_fixed_diagnostic(tmp_path, name):
-    shell = None
-    for candidate in ("sh", "bash"):
-        found = shutil.which(candidate)
-        if found is None:
-            continue
-        try:
-            probe = subprocess.run([found, "-c", "exit 0"], capture_output=True, timeout=10)
-        except (OSError, subprocess.TimeoutExpired):
-            continue
-        if probe.returncode == 0:
-            shell = found
-            break
-    if shell is None:
-        pytest.skip("POSIX shell unavailable")
-    root = Path(__file__).absolute().parents[1]
-    wrapper = root / "wireless_kvm/termux/codex" / name
-    result = subprocess.run([shell, str(wrapper)], capture_output=True, text=True,
-                            env={**os.environ, "HOME": str(tmp_path / "SYNTH_HOME_MARKER")})
-    assert result.returncode == 2
-    assert json.loads(result.stdout) == {"ok": False, "code": "bundle_unavailable"}
-    assert result.stderr == ""

@@ -1,6 +1,6 @@
 # LocalKVM ESP32-S3 HID firmware
 
-This directory documents the dedicated native-USB board. The split capture-S3 and Pro Micro arrangement has a separate [wireless v3 protocol](../../docs/wireless-protocol-v3.md). Identify the attached boards before selecting a build. The [acceptance record](../../docs/hardware-acceptance.md) distinguishes tested firmware from host-only simulator results.
+This directory documents the dedicated native-USB board. The split capture-S3 and Pro Micro arrangement has a separate wireless v3 protocol. Identify the attached boards before selecting a build. The acceptance record distinguishes tested firmware from host-only simulator results.
 
 This is LocalKVM's dedicated copy of the operator-provided firmware. It keeps the
 existing command opcodes and adds checked USB delivery and input recovery. The

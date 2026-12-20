@@ -470,7 +470,7 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError, ValueError) as exc:
             self._error(HTTPStatus.BAD_REQUEST, f"could not apply: {exc}")
 
-    # ---- agent API (docs/plan/tech_doc.md) ---------------------------------------------
+    # ---- agent API (docs/agent-api.md) ---------------------------------------------
     def _agent_error(self, exc: AgentError) -> None:
         extra: Dict[str, str] = {}
         if exc.code == "busy":

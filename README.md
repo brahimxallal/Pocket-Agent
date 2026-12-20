@@ -16,6 +16,7 @@
 Hardware that lets an AI agent use another computer through its screen, keyboard and mouse.<br>
 Nothing gets installed on the computer it controls.
 
+[The nodes](#the-two-nodes) &nbsp;&middot;&nbsp;
 [How it works](#how-it-works) &nbsp;&middot;&nbsp;
 [Install](#install) &nbsp;&middot;&nbsp;
 [Use it](#use-it)
@@ -29,6 +30,19 @@ Pocket Agent reads another computer's HDMI output like a monitor would and types
 I've been building robots since 2018. For Pocket Agent I designed the hardware, wrote the firmware and built the Windows app and the agent tools around it.
 
 <sub>The clip is from the Pocket Agent reel, a rendered video.</sub>
+
+<br clear="right">
+
+## The two nodes
+
+<img src="docs/media/pocket-hardware.jpg" align="right" width="300" alt="The yellow and black Pocket with its two nodes, each showing the glasses-shaped eyes on its screen.">
+
+Pocket Agent comes with two small yellow nodes. Each one is an ESP32-C3 SuperMini with a 1.3-inch OLED screen, a button and its own battery.
+
+- **The eyes node** sits on the PC that Pocket Agent controls. While the agent works, it shows a pair of animated eyes. Anyone walking past sees the eyes, sees the cursor moving on its own and knows something is using the computer. It's a funny, humble way of saying that someone is at the controls.
+- **The companion node** works as a Bluetooth keyboard, so Pocket Agent can type on a phone as well as on a PC.
+
+The nodes' firmware isn't in this repo yet. It lives in a separate repo for now.
 
 <br clear="right">
 
@@ -52,6 +66,8 @@ Every action is tied to the screen it was planned on. If the picture changed sin
 - A Windows PC to run LocalKVM
 - An HDMI-to-USB capture card
 - An ESP32-S3 board with native USB
+
+The two nodes are extras. The agent works without them.
 
 ## Install
 
