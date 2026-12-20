@@ -8,7 +8,6 @@
 <br>
 <br>
 
-[![Offline verification][ci-shield]][ci-url]
 [![Python][python-shield]][python-url]
 [![ESP32-S3][esp32-shield]][esp32-url]
 [![MCP][mcp-shield]][mcp-url]
@@ -111,14 +110,6 @@ An AI agent connects through MCP and gets five tools:
 
 The workflow engine adds a sixth tool, `run`, for saved step-by-step scripts that check the screen after each step. The repo has 26 of them for Windows, Linux and macOS, such as opening a terminal or checking disk space.
 
-## Tests
-
-The test suite uses fake boards and generated screens, so it runs with nothing plugged in. CI runs about 5,800 tests on Windows and Linux on every push.
-
-```powershell
-.\.venv-agentic\Scripts\python.exe -B -m pytest -q tests bench
-```
-
 ## License
 
 No open-source license yet, so all rights are reserved. Ask before you reuse the code. Third-party parts keep their own notices.
@@ -127,8 +118,6 @@ No open-source license yet, so all rights are reserved. Ask before you reuse the
 
 Brahim Allal · [@brahimxallal](https://github.com/brahimxallal) · [brahimxallal@gmail.com](mailto:brahimxallal@gmail.com)
 
-[ci-shield]: https://github.com/brahimxallal/pocket-agent/actions/workflows/ci.yml/badge.svg?branch=main
-[ci-url]: https://github.com/brahimxallal/pocket-agent/actions/workflows/ci.yml
 [python-shield]: https://img.shields.io/badge/Python-3.14-FDBC00?style=flat&logo=python&logoColor=FDBC00&labelColor=141414
 [python-url]: https://www.python.org/
 [esp32-shield]: https://img.shields.io/badge/ESP32--S3-ESP--IDF-FDBC00?style=flat&logo=espressif&logoColor=white&labelColor=141414

@@ -14,7 +14,7 @@ constexpr int WK_UART_RX_GPIO = 1;
 #define WK_CERT "INVALID-BUILD-CHECK-CERTIFICATE"
 #define WK_KEY "INVALID-BUILD-CHECK-KEY"
 // Tailnet profile only; synthetic, never a usable key or a real node.
-#define WK_TAILNET_AUTH_KEY "tskey-auth-SYNTHETIC-DO-NOT-FLASH"
+#define WK_TAILNET_AUTH_KEY "SYNTHETIC-DO-NOT-FLASH"
 #define WK_TAILNET_CONTROLLER_IP "100.64.0.2"
 #define WK_TAILNET_HOSTNAME "pocket-agent-build-check"
 #endif

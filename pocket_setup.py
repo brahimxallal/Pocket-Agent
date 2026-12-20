@@ -580,8 +580,6 @@ def next_steps(system, perception, python):
     lines.append("  MCP server options: %s -m agent_kit.mcp_server --help" % py)
     lines.append("  Typing speed (wireless build): add --profile robotic, normal (default) or human "
                  "to the MCP server's --backend wireless --engine options.")
-    if perception:
-        lines.append("  Full offline tests: %s -B -m pytest -q -p no:cacheprovider tests bench" % py)
     lines.append("  Firmware: '%s -B pocket_setup.py firmware' finds the attached boards and shows "
                  "the exact commands for them; it writes to a board only with --flash. By hand:" % py)
     lines.extend("    " + command for command in FIRMWARE_BUILDS)
@@ -699,7 +697,7 @@ class Setup:
             self.say("   Note: this folder's path has a space. The ESP-IDF firmware build needs a "
                      "path without spaces; move the checkout or set PLATFORMIO_CORE_DIR.")
 
-        what = "the pinned test tools" + (" and local OCR packages" if perception else "")
+        what = "the pinned tools" + (" and local OCR packages" if perception else "")
         if not self.confirm("Set up %s with %s?" % (VENV_NAME, what)):
             raise SetupError("Stopped before installing, as you asked; nothing was changed.")
 
