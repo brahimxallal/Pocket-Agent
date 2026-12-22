@@ -1,0 +1,3 @@
+[toolchain]
+# The Xtensa toolchain that `espup install` sets up under the name "esp".
+channel = "esp"

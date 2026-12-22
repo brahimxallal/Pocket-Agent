@@ -1,0 +1,36 @@
+[package]
+name = "pocket-brain"
+description = "Pocket V3 brains: the fast one-call loop, the careful four-role loop, Freefall, model providers and ears"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Local speech to text with whisper.cpp and the microphone through cpal.
+whisper = ["dep:whisper-rs", "dep:cpal"]
+
+[dependencies]
+pocket-types.workspace = true
+pocket-wire = { path = "../pocket-wire" }
+pocket-eyes.workspace = true
+pocket-gate.workspace = true
+pocket-read.workspace = true
+pocket-adapters = { path = "../pocket-adapters", default-features = false } # the font of the simulated PC
+tokio.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+bytes.workspace = true
+crc32fast.workspace = true
+hex.workspace = true
+image.workspace = true
+tracing.workspace = true
+futures-util = "0.3"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream"] }
+tokio-tungstenite = "0.24"
+whisper-rs = { version = "0.14", optional = true }
+cpal = { version = "0.15", optional = true }
+

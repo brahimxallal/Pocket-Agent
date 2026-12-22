@@ -1,0 +1,6 @@
+Pocket Agent
+Copyright 2026 Brahim Allal
+
+This product includes the PP-OCRv6 text models by the PaddlePaddle authors
+(Apache-2.0), as exported by RapidOCR, and ESP-IDF components by Espressif
+Systems (Apache-2.0). CREDITS.md lists them with their sources.

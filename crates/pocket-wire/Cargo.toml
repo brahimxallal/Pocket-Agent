@@ -1,0 +1,17 @@
+[package]
+name = "pocket-wire"
+description = "Pocket V3 wire formats: command lines, HID steps, PV2I/PV3I, policy, fast path, config, skill packs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pocket-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+crc32fast.workspace = true
+regex = { version = "1", default-features = false, features = ["std", "unicode-case", "unicode-perl"] }
+serde_yaml = "0.9"
+

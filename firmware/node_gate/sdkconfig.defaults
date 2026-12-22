@@ -1,0 +1,24 @@
+CONFIG_IDF_TARGET="esp32c3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# The SuperMini has no USB-UART chip: logs go out over the C3's own USB (GPIO18/19).
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_WS_TRANSPORT=y
+# The host link is wss:// with the host's own certificate pinned (NVS key host_cert). No public
+# CA is ever trusted, so the CA bundle is left out (it is about 60 KB of flash).
+# CONFIG_MBEDTLS_CERTIFICATE_BUNDLE is not set
+# The node has no clock source; with this on, every certificate would look "not yet valid".
+# CONFIG_MBEDTLS_HAVE_TIME_DATE is not set
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+CONFIG_LWIP_LOCAL_HOSTNAME="pocket-gate"
+# Release builds (one-way eFuse burns, do this last, once the board works):
+# CONFIG_SECURE_FLASH_ENC_ENABLED=y and CONFIG_NVS_ENCRYPTION=y with the HMAC scheme keep the
+# approval key unreadable from a lifted flash chip. See the README.

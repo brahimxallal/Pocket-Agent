@@ -1,0 +1,37 @@
+menu "Pocket V3 gate node"
+    config GATE_DEFAULT_SDA
+        int "First-boot I2C SDA pin to the OLED"
+        range 0 21
+        default 8
+        help
+            The first prototype wires SDA to GPIO8 and SCL to GPIO9. Newer boards use 6 and 7.
+            The setting in flash (key "sda") wins over this.
+    config GATE_DEFAULT_SCL
+        int "First-boot I2C SCL pin to the OLED"
+        range 0 21
+        default 9
+    config GATE_DEFAULT_BUTTON
+        int "First-boot action button pin (active low, internal pull-up)"
+        range 0 21
+        default 3
+    config GATE_DEFAULT_LED
+        int "First-boot status LED pin, active low (-1 for none)"
+        range -1 21
+        default -1
+        help
+            The SuperMini's own LED sits on GPIO8, which the prototype uses for SDA, so it is off by default.
+            On a board with the OLED on 6/7, set 8 here or "led" in flash.
+    config GATE_OLED_ADDR
+        hex "First-boot OLED I2C address"
+        default 0x3C
+    config GATE_I2C_HZ
+        int "OLED I2C clock (Hz)"
+        range 100000 1000000
+        default 400000
+    config GATE_HMAC_SELFTEST
+        bool "Check the answer MAC against known vectors at boot"
+        default n
+        help
+            Runs the same vectors that host_check/answer_mac.py prints. A mismatch stops the node
+            from approving anything until it is reflashed.
+endmenu

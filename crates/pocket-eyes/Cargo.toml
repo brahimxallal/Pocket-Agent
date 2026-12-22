@@ -1,0 +1,13 @@
+[package]
+name = "pocket-eyes"
+description = "Brightness grids from JPEG frames: did the screen change, where, has it settled"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pocket-types.workspace = true
+tokio.workspace = true
+zune-jpeg.workspace = true
+zune-core.workspace = true
+

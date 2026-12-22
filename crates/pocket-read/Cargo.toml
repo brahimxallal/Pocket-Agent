@@ -1,0 +1,24 @@
+[package]
+name = "pocket-read"
+description = "Reads the text on the target's own screen, so the gate never has to trust the model's name for a button"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pocket-types.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+zune-jpeg.workspace = true
+zune-core.workspace = true
+# The model runtime: pure Rust, no C++ library to install.
+rten = "0.28"
+rten-tensor = "0.28"
+
+
+[features]
+default = ["embed-models"]
+# Put the 31 MB of text models inside the program, so there is nothing to download or point at.
+embed-models = []

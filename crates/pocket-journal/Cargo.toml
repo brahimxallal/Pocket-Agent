@@ -1,0 +1,16 @@
+[package]
+name = "pocket-journal"
+description = "Pocket V3 write-ahead journal: SQLite rows, task folders, trace.jsonl, export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pocket-types.workspace = true
+pocket-wire = { path = "../pocket-wire" }
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite = { version = "0.32", features = ["bundled"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "gif"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+

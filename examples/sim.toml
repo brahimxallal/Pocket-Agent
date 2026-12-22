@@ -1,0 +1,19 @@
+# A simulated PC with the real AI: no board, no node. It needs GEMINI_API_KEY.
+#   pocket ai examples/sim.toml
+#   pocket run examples/sim.toml --text "send hello to the chat"
+mode = "drive"
+[brain]
+use = "pocket"
+provider = "gemini"
+[frames]
+use = "sim"
+world = "m"
+[input]
+use = "sim"
+world = "m"
+[gate]
+autonomous = true
+approvers = ["terminal"]    # it asks in this window; on a real PC only a node can say yes
+timeout_s = 60
+[journal]
+folder = "~/.pocket/journal-sim"

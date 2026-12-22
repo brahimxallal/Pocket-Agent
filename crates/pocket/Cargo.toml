@@ -1,0 +1,41 @@
+[package]
+name = "pocket"
+description = "Pocket V3: a hardware computer agent that sees a PC over HDMI and drives it over USB"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pocket"
+path = "src/main.rs"
+
+[features]
+default = ["serial"]
+serial = ["pocket-adapters/serial"]
+pc-capture = ["pocket-adapters/pc-capture"]
+whisper = ["pocket-brain/whisper"]
+
+[dependencies]
+pocket-types.workspace = true
+pocket-wire = { path = "../pocket-wire" }
+pocket-journal = { path = "../pocket-journal" }
+pocket-eyes.workspace = true
+pocket-gate.workspace = true
+pocket-read.workspace = true
+pocket-adapters = { path = "../pocket-adapters", default-features = false }
+pocket-brain = { path = "../pocket-brain" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+bytes.workspace = true
+image.workspace = true
+rand.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+toml.workspace = true
+clap = { version = "4", features = ["derive"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rmcp = { version = "3", default-features = false, features = ["base64", "macros", "server", "transport-io", "schemars"] }
+schemars = "1"
+base64 = "0.22"
+

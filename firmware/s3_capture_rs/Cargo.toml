@@ -1,0 +1,37 @@
+[package]
+name = "pocket-capture"
+version = "0.3.0"
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+description = "Pocket V3 capture board: ESP32-S3, HDMI dongle in, HTTPS JPEG stream and HID relay out"
+publish = false
+
+[[bin]]
+name = "pocket-capture"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+log = "0.4"
+esp-idf-svc = { version = "0.54", default-features = false, features = ["std", "binstart", "alloc", "native", "experimental"] }
+serde_json = { version = "1", default-features = false, features = ["std"] }
+
+[build-dependencies]
+embuild = "0.33"
+
+# The capture path is C: Espressif's usb_host_uvc driver (vendored, 2.6.0) and the firmware's own
+# capture, D7 hook and frame slots, called from Rust through components/pocket_capture.
+[[package.metadata.esp-idf-sys.extra_components]]
+component_dirs = ["components/usb_host_uvc", "components/pocket_capture"]
+bindings_header = "components/pocket_capture/pocket_capture.h"

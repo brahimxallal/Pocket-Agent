@@ -1,9 +1,0 @@
-.pio/
-.deploy-private/
-include/wifi_config.h
-include/wifi_config.local.h
-platformio_override*.ini
-!platformio_override.ini.example
-*.bin
-*.elf
-*.map

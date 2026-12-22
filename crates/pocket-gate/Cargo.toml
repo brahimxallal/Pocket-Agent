@@ -1,0 +1,18 @@
+[package]
+name = "pocket-gate"
+description = "The gate between the brain and the hands: the floor, approvals, and honest batches"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pocket-types.workspace = true
+pocket-eyes.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+hex.workspace = true
+rand.workspace = true
+regex.workspace = true
+

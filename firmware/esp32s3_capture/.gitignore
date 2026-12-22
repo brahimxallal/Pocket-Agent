@@ -1,6 +1,0 @@
-# Generated per-environment SDK configuration of the optional tailnet profile.
-/sdkconfig.esp32s3_capture_tailnet
-/sdkconfig.esp32s3_capture_tailnet_check
-/sdkconfig.esp32s3_capture_tailnet_hd
-/sdkconfig.esp32s3_capture_tailnet_hd_check
-/tailnet/microlink/

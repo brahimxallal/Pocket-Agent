@@ -1,0 +1,86 @@
+# Pocket V3 (Rust): HDMI in through the S3, USB HID out through the Pro Micro,
+# approvals on the gate nodes. Nothing is installed on the PC being controlled.
+# Check this file with:  pocket check examples\pocket-v3.toml
+mode = "drive"              # "dry-run" plans and asks but sends nothing
+
+[brain]
+use = "pocket"
+mode = "fast"               # one model call per round; "careful" gives each job its own model call
+provider = "gemini"         # reads GEMINI_API_KEY
+model = "gemini-3.8-flash"
+max_actions = 8
+
+[frames]
+use = "s3-mjpeg"
+host = "pocket-capture.local"
+cert_sha256 = "PUT-THE-BOARD-CERT-SHA256-HERE"
+token_env = "POCKET_BOARD_TOKEN"
+
+[input]
+use = "s3-promicro"
+host = "pocket-capture.local"
+cert_sha256 = "PUT-THE-BOARD-CERT-SHA256-HERE"
+token_env = "POCKET_BOARD_TOKEN"
+wire = "auto"               # PV3I when the board runs the V3 firmware
+max_frame_age_ms = 4000     # the board refuses a batch planned on an older frame
+require_unchanged = false
+
+[[indicators]]
+use = "nodes-ws"
+listen = "0.0.0.0"
+port = 8790
+token_env = "POCKET_NODE_TOKEN"    # 32+ characters, same as on the nodes
+key_env = "POCKET_NODE_KEY"        # 64 hex, the approval key flashed into the nodes
+tls_cert = "~/.pocket/node-link/node-link.crt"   # from firmware/node_gate/tools/make_host_cert.py
+tls_key = "~/.pocket/node-link/node-link.key"
+
+[[indicators]]
+use = "eyes-serial"
+port = "COM5"
+
+[controls]
+single = "talk"
+double = "stop"
+long = "stop"
+
+[gate]
+autonomous = false          # true asks only for what could hurt: send, pay, delete, Enter, unknown shortcuts...
+timeout_s = 30
+approvers = ["node-mac"]
+# In autonomous mode, what to do with a control whose words aren't known to be harmless:
+# "look" shows a model a close-up of it, "ask" asks you, "allow" clicks.
+icons = "look"              # nothing readable on it
+unknown_buttons = "look"
+links = "look"              # links, menu lines and rows; "allow" is faster and less safe
+extra_floor = []            # more lines that always ask, for example "press ctrl+s"
+
+[reader]
+enabled = true              # reads the buttons on this machine; autonomous mode needs it
+
+[act]
+max_frame_age_s = 4.0
+chunk_chars = 32
+verify_s = 1.5
+pointer_check = "on"        # find the real pointer on the target before a click; "strict" refuses when it can't be seen
+# pointer_map = [1.0, 0.0, 1.0, 0.0]   # `pocket calibrate` prints this line when the pointer lands off
+
+[tasks]
+folder = "~/.pocket/tasks"  # where `pocket save` puts them
+
+[journal]
+folder = "~/.pocket/journal"
+keep_typing = false
+keep_frames = true          # screenshots show whatever was on the screen; false keeps none
+
+[fast]
+enabled = true
+
+# Voice: build with --features whisper, then
+# [ears]
+# use = "whisper"
+# model = "C:/models/ggml-base.bin"
+# wake = "pocket"           # requests start with this word; "" takes everything it hears
+
+[policy]
+deny = ["press win+r", "press win+x", "type *powershell*", "type *format *"]
+ask = []

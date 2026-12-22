@@ -1,5 +1,0 @@
-# Local OCR dependencies for compact MCP; install inside .venv-agentic only.
-# RapidOCR bundles model assets; inference uses existing local paths only.
-Pillow==13.0.0
-rapidocr==3.10.0
-onnxruntime==1.31.1

@@ -1,0 +1,45 @@
+[package]
+name = "pocket-gate"
+version = "0.3.0"
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+description = "Pocket V3 gate node: ESP32-C3 + SH1106, approves risky actions by a physical hold"
+publish = false
+
+[[bin]]
+name = "pocket-gate"
+harness = false
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+log = "0.4"
+esp-idf-svc = { version = "0.54", default-features = false, features = ["std", "binstart", "alloc", "native", "experimental"] }
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1", default-features = false, features = ["std"] }
+hmac = "0.12"
+sha2 = { version = "0.10", default-features = false }
+
+[build-dependencies]
+embuild = "0.33"
+
+# The WebSocket client is Espressif's C component, vendored so the registry isn't needed.
+# The folder name matches the registry name, so esp-idf-svc's ws::client module switches on.
+[[package.metadata.esp-idf-sys.extra_components]]
+component_dirs = ["components/espressif__esp_websocket_client"]
+bindings_header = "src/bindings.h"
+
+[features]
+default = []
+# Check the answer MAC against the known vectors at boot; a mismatch stops all approvals.
+hmac-selftest = []
